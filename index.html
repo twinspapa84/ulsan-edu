@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 울산 고입 내신 계산기 | 수학을집어삼키다학원</title>
+<meta name="description" content="2027학년도 울산 후기 일반고 내신 200점 계산기. 5개 학기 교과 성취도와 출결·봉사·행동발달·창체 비교과를 요강 산출식 그대로 계산합니다.">
+<meta name="theme-color" content="#0b3a5b">
+<meta name="format-detection" content="telephone=no">
+<style>
+  :root{
+    --ink:#122a40;
+    --ink-2:#41576d;
+    --muted:#71808f;
+    --line:#e3e0d7;
+    --line-2:#d3cfc3;
+    --paper:#f6f5f1;
+    --card:#ffffff;
+    --navy:#0b3a5b;
+    --navy-deep:#082a42;
+    --accent:#a96a1e;
+    --accent-soft:#f4ead9;
+    --ok:#1c6b52;
+    --warn:#a8432a;
+    --radius:12px;
+    --pad:16px;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;}
+  a{color:var(--navy);}
+  .skip{position:absolute;left:-9999px;}
+  .skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:99;}
+
+  /* ---------- top rule + masthead ---------- */
+  .rule{height:4px;background:var(--navy);}
+  .wrap{max-width:640px;margin:0 auto;padding:0 18px;}
+  .masthead{padding:22px 0 4px;}
+  .eyebrow{
+    font-size:12px;letter-spacing:.02em;color:var(--ink-2);
+    display:flex;align-items:center;gap:8px;margin:0 0 10px;
+  }
+  .eyebrow::before{content:"";width:18px;height:1px;background:var(--line-2);display:inline-block;}
+  h1{
+    font-size:27px;line-height:1.28;margin:0 0 8px;letter-spacing:-.02em;font-weight:700;color:var(--navy-deep);
+  }
+  .lede{margin:0;font-size:14px;color:var(--ink-2);}
+  .basis{margin:6px 0 0;font-size:12px;color:var(--muted);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    margin:18px 0 8px;background:var(--navy);color:#fff;border-radius:14px;
+    padding:18px 18px 16px;box-shadow:0 1px 0 rgba(0,0,0,.04);
+  }
+  .hero-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+  .hero-label{font-size:13px;color:#cfe0ec;letter-spacing:.01em;}
+  .hero-chip{
+    font-size:11px;color:#dbe8f1;border:1px solid rgba(255,255,255,.28);
+    border-radius:999px;padding:3px 9px;white-space:nowrap;
+  }
+  .hero-score{display:flex;align-items:baseline;gap:6px;margin-top:2px;}
+  .hero-score strong{font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.03em;}
+  .hero-score span{font-size:15px;color:#bcd2e2;}
+  .hero-split{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;
+    padding-top:12px;border-top:1px solid rgba(255,255,255,.16);
+  }
+  .hero-split div{font-size:12px;color:#bcd2e2;}
+  .hero-split b{display:block;font-size:17px;color:#fff;font-weight:600;margin-top:2px;}
+  .hero-note{margin:10px 0 0;font-size:11.5px;color:#9fb9cb;line-height:1.45;}
+
+  /* ---------- sticky bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(246,245,241,.96);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:saturate(1.2) blur(6px);
+    -webkit-backdrop-filter:saturate(1.2) blur(6px);
+  }
+  .topbar[hidden]{display:none;}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:46px;font-size:13px;}
+  .topbar-in span{white-space:nowrap;}
+  @media (max-width:359px){ #bar-sub{display:none;} }
+  .topbar-in b{font-size:16px;font-weight:700;}
+  .topbar-in span{color:var(--ink-2);}
+
+  /* ---------- sections ---------- */
+  main{padding-bottom:8px;}
+  section{margin:26px 0 0;}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px;}
+  .sec-title{display:flex;align-items:center;gap:9px;margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;}
+  .sec-no{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:22px;height:22px;border-radius:4px;background:var(--navy);color:#fff;
+    font-size:12px;font-weight:700;
+  }
+  .sec-total{font-size:13px;color:var(--ink-2);white-space:nowrap;}
+  .sec-total b{font-size:15px;color:var(--ink);font-weight:700;}
+  .hint{margin:0 0 12px;font-size:12.5px;line-height:1.6;color:var(--muted);}
+  .hint b{color:var(--ink-2);font-weight:600;}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:var(--pad);margin-bottom:12px;
+  }
+  .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px;}
+  .card-title{font-size:14.5px;font-weight:700;margin:0;display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .badge{
+    font-size:10.5px;font-weight:600;color:var(--ink-2);background:#f1efe9;
+    border:1px solid var(--line);border-radius:999px;padding:1px 7px;letter-spacing:0;
+  }
+  .badge.w49{color:#8a5314;background:var(--accent-soft);border-color:#e8d7bd;}
+  .card-score{font-size:14px;color:var(--ink-2);white-space:nowrap;}
+  .card-score b{font-size:16px;color:var(--ink);}
+  .card-sub{font-size:12px;color:var(--muted);margin:0 0 12px;}
+
+  /* ---------- grade counters ---------- */
+  .grades{display:flex;flex-direction:column;gap:6px;}
+  .grow{display:grid;grid-template-columns:44px auto 1fr;align-items:center;gap:7px;}
+  .gl{
+    display:inline-flex;align-items:center;justify-content:center;
+    height:30px;border-radius:6px;font-size:13px;font-weight:700;
+    color:var(--ink);background:#f4f2ec;border:1px solid var(--line);
+  }
+  .gl.e{color:#7b8794;}
+  .gp{font-size:11.5px;color:var(--muted);text-align:left;}
+  .stepper{display:grid;grid-template-columns:38px 44px 38px;justify-content:end;align-items:center;}
+  .st-btn{
+    width:38px;height:38px;border:1px solid var(--line-2);background:#fff;color:var(--ink);
+    font-size:20px;line-height:1;border-radius:8px;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;
+    -webkit-tap-highlight-color:transparent;user-select:none;
+  }
+  .st-btn:active{background:#efece4;}
+  .st-btn[disabled]{opacity:.35;}
+  .st-val{
+    min-width:44px;text-align:center;font-size:17px;font-weight:600;
+    font-variant-numeric:tabular-nums;
+  }
+  .st-val.zero{color:#b8bfc7;font-weight:500;}
+
+  .card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);}
+  .subjects{font-size:12px;color:var(--ink-2);}
+  .subjects b{color:var(--ink);}
+  .subjects.empty{color:var(--muted);}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
+  .chip{
+    appearance:none;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);
+    font-size:12px;padding:6px 10px;border-radius:999px;cursor:pointer;
+    font-family:inherit;line-height:1.2;
+  }
+  .chip:active{background:#f1efe9;}
+  .chip.ghost{border-style:dashed;color:var(--muted);}
+
+  /* ---------- tables / inputs ---------- */
+  .tbl-head{
+    display:grid;grid-template-columns:1fr 54px 54px 46px;gap:8px;
+    font-size:11px;color:var(--muted);text-align:center;padding:0 0 5px;
+  }
+  .tbl-head span:first-child{text-align:left;padding-left:2px;}
+  .tbl-head.two{grid-template-columns:1fr 1fr 46px;}
+  .arow{
+    display:grid;grid-template-columns:1fr 54px 54px 46px;gap:8px;align-items:center;
+    padding:6px 0;border-top:1px solid #f0eee7;
+  }
+  .arow:first-of-type{border-top:none;}
+  .arow.two{grid-template-columns:1fr 1fr 46px;}
+  .arow .lbl{font-size:13.5px;color:var(--ink);}
+  .arow .lbl small{display:block;font-size:10.5px;color:var(--muted);line-height:1.3;}
+  .arow .pt{font-size:13px;text-align:right;color:var(--ink);font-weight:600;}
+  .arow .pt.dim{color:var(--muted);font-weight:400;}
+  input[type="number"], select{
+    width:100%;height:38px;border:1px solid var(--line-2);border-radius:8px;background:#fff;
+    font-family:inherit;font-size:16px;color:var(--ink);text-align:center;padding:0 4px;
+    appearance:none;-webkit-appearance:none;
+  }
+  select{
+    text-align:left;padding:0 26px 0 10px;
+    background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2371808f'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 9px center;
+  }
+  input[type="number"]:focus, select:focus{outline:2px solid #9db8cc;outline-offset:1px;border-color:#9db8cc;}
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+
+  /* checkbox rows */
+  .crow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #f0eee7;}
+  .crow:first-of-type{border-top:none;}
+  .crow label{display:flex;align-items:center;gap:9px;font-size:13.5px;cursor:pointer;}
+  .crow input[type="checkbox"]{
+    appearance:none;-webkit-appearance:none;width:22px;height:22px;border:1px solid var(--line-2);
+    border-radius:5px;background:#fff;margin:0;position:relative;flex:0 0 auto;cursor:pointer;
+  }
+  .crow input[type="checkbox"]:checked{background:var(--navy);border-color:var(--navy);}
+  .crow input[type="checkbox"]:checked::after{
+    content:"";position:absolute;left:6px;top:2px;width:7px;height:12px;
+    border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg);
+  }
+  .crow .pt{font-size:13px;font-weight:600;color:var(--muted);}
+  .crow .pt.on{color:var(--ok);}
+
+  /* ---------- rank section ---------- */
+  .rank-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+  .field label{display:block;font-size:12px;color:var(--ink-2);margin-bottom:4px;}
+  .field .unit{font-size:11px;color:var(--muted);}
+  .pct-row{display:flex;align-items:center;gap:12px;margin:4px 0 8px;}
+  .pct-row input[type="range"]{flex:1 1 auto;min-width:0;}
+  .pct-row output{font-size:15px;font-weight:700;min-width:74px;text-align:right;white-space:nowrap;flex:0 0 auto;}
+  input[type="range"]{
+    -webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;margin:0;
+  }
+  input[type="range"]::-webkit-slider-runnable-track{height:5px;background:#dfe5ea;border-radius:999px;}
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--navy);
+    border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25);margin-top:-9px;
+  }
+  input[type="range"]::-moz-range-track{height:5px;background:#dfe5ea;border-radius:999px;}
+  input[type="range"]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--navy);border:3px solid #fff;}
+  .presets{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px;}
+  .preset{
+    appearance:none;font-family:inherit;font-size:12px;padding:6px 10px;border-radius:999px;
+    border:1px solid var(--line-2);background:#fff;color:var(--ink-2);cursor:pointer;
+  }
+  .preset[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .rank-out{
+    background:#f8f7f3;border:1px solid var(--line);border-radius:10px;padding:12px;
+    font-size:13px;color:var(--ink-2);line-height:1.6;
+  }
+  .rank-out b{font-size:16px;color:var(--navy-deep);}
+  .why{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.55;}
+
+  /* ---------- result ---------- */
+  .result{background:#fff;border:1px solid var(--line-2);border-radius:14px;padding:18px 16px;}
+  .res-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;}
+  .res-label{font-size:12.5px;color:var(--ink-2);}
+  .res-big{font-size:38px;font-weight:700;line-height:1.1;letter-spacing:-.03em;color:var(--navy-deep);}
+  .res-big span{font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0;}
+  .res-alt{text-align:right;font-size:11.5px;color:var(--muted);line-height:1.5;}
+  .res-alt b{display:block;font-size:14px;color:var(--ink-2);}
+  .bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:#ece9e1;margin:14px 0 4px;}
+  .bar i{display:block;height:100%;}
+  .bar .b1{background:var(--navy);}
+  .bar .b2{background:#6f9bb5;}
+  .legend{display:flex;gap:14px;font-size:11px;color:var(--muted);margin-bottom:14px;}
+  .legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;}
+
+  .bt{width:100%;border-collapse:collapse;font-size:13px;}
+  .bt th,.bt td{padding:9px 0;border-top:1px solid #efece4;text-align:left;}
+  .bt th{font-weight:400;color:var(--ink-2);font-size:12.5px;}
+  .bt td{text-align:right;white-space:nowrap;}
+  .bt tr:first-child th,.bt tr:first-child td{border-top:none;}
+  .bt .em td,.bt .em th{font-weight:700;color:var(--ink);}
+  .bt .ref th,.bt .ref td{color:var(--muted);font-size:12px;}
+
+  .loss{margin-top:20px;}
+  .loss h3{font-size:13.5px;margin:0 0 2px;font-weight:700;}
+  .loss p.sub{margin:0 0 10px;font-size:11.5px;color:var(--muted);}
+  .lrow{display:grid;grid-template-columns:96px 1fr 62px;align-items:center;gap:9px;margin-bottom:7px;font-size:12.5px;}
+  .lrow .nm{color:var(--ink-2);}
+  .ltrack{height:8px;background:#f0eee7;border-radius:999px;overflow:hidden;}
+  .ltrack i{display:block;height:100%;background:#c9a06a;border-radius:999px;}
+  .lrow.worst .ltrack i{background:var(--warn);}
+  .lrow .vl{text-align:right;font-weight:600;color:var(--ink);}
+  .lrow.worst .nm,.lrow.worst .vl{color:var(--warn);}
+  .lrow.none .vl,.lrow.zero .vl{color:var(--muted);font-weight:400;}
+  .lrow.zero .ltrack i{background:var(--ok);}
+  .loss-sum{margin:12px 0 0;font-size:12.5px;color:var(--ink-2);background:#f8f7f3;border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.6;}
+  .loss-sum b{color:var(--navy-deep);}
+
+  /* ---------- CTA ---------- */
+  .consult{
+    margin:28px 0 0;background:var(--navy-deep);color:#fff;border-radius:14px;padding:20px 18px;
+  }
+  .consult h2{margin:0 0 8px;font-size:17px;line-height:1.4;letter-spacing:-.01em;}
+  .consult p{margin:0 0 14px;font-size:13px;line-height:1.65;color:#c7d8e4;}
+  .consult .btns{display:flex;flex-direction:column;gap:8px;}
+  .btn{
+    display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;
+    font-size:14.5px;font-weight:600;text-decoration:none;letter-spacing:-.01em;
+  }
+  .btn.primary{background:#fff;color:var(--navy-deep);}
+  .btn.ghost{border:1px solid rgba(255,255,255,.42);color:#fff;}
+  .btn small{font-weight:400;font-size:12px;margin-left:6px;opacity:.75;}
+  .consult .addr{margin:14px 0 0;font-size:11.5px;color:#9fb9cb;line-height:1.6;word-break:keep-all;}
+  .consult .addr span{display:block;}
+  .consult .talk{margin:6px 0 0;font-size:11.5px;color:#9fb9cb;}
+
+  /* ---------- method / footer ---------- */
+  details.method{
+    margin:20px 0 0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:0 16px;
+  }
+  details.method summary{
+    cursor:pointer;list-style:none;padding:14px 0;font-size:13.5px;font-weight:600;color:var(--ink);
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  details.method summary::-webkit-details-marker{display:none;}
+  details.method summary::after{content:"+";font-size:18px;color:var(--muted);font-weight:400;line-height:1;}
+  details.method[open] summary::after{content:"–";}
+  .mbody{padding:0 0 16px;font-size:12px;color:var(--ink-2);line-height:1.75;}
+  .mbody h4{margin:14px 0 4px;font-size:12px;color:var(--ink);font-weight:700;}
+  .mbody p{margin:0 0 6px;}
+  .mbody ul{margin:0;padding-left:16px;}
+  .mbody li{margin-bottom:3px;}
+  .fml{
+    background:#f8f7f3;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0 10px;
+    display:grid;grid-template-columns:88px 1fr;gap:7px 10px;font-size:11.5px;line-height:1.55;
+  }
+  .fml dt{color:var(--muted);}
+  .fml dd{margin:0;color:var(--ink-2);}
+  .fml dd b{color:var(--ink);font-weight:600;}
+  footer{padding:22px 0 34px;font-size:11px;color:var(--muted);line-height:1.65;}
+  footer p{margin:0 0 4px;}
+  .fnote{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px!important;font-size:11.5px;}
+  .linkbtn{
+    appearance:none;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);
+    font-family:inherit;font-size:11.5px;padding:6px 10px;border-radius:6px;cursor:pointer;
+  }
+  .linkbtn:active{background:#f1efe9;}
+
+  @media (min-width:600px){
+    h1{font-size:32px;}
+    .hero-score strong{font-size:52px;}
+    .consult .btns{flex-direction:row;}
+    .consult .btns .btn{flex:1;}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .bar i,.ltrack i{transition:width .18s ease;}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="rule"></div>
+
+<div class="topbar" id="topbar" hidden>
+  <div class="wrap topbar-in">
+    <span>예상 총점 <b class="num" id="bar-total">0.00</b> <small>/200</small></span>
+    <span id="bar-sub">교과 0.00 · 비교과 0.00</span>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">수학을집어삼키다학원 · 울산 북구</p>
+    <h1>2027 울산 고입<br>내신 계산기</h1>
+    <p class="lede">후기 일반고 200점 만점 · 5개 학기 교과 + 비교과</p>
+    <p class="basis">2027학년도 울산광역시 후기 일반고등학교 입학전형 요강 산출식 기준</p>
+
+    <div class="hero" id="hero">
+      <div class="hero-top">
+        <span class="hero-label">사정 반영 예상 총점</span>
+        <span class="hero-chip" id="hero-chip">상위 20% 가정</span>
+      </div>
+      <div class="hero-score">
+        <strong class="num" id="hero-total" aria-live="polite">0.00</strong>
+        <span>/ 200점</span>
+      </div>
+      <div class="hero-split">
+        <div>교과 (석차 환산)<b class="num" id="hero-cur">0.00</b></div>
+        <div>비교과 (출결·봉사·행발·창체)<b class="num" id="hero-cmp">0.00</b></div>
+      </div>
+      <p class="hero-note">성적표 성취도만으로 계산한 교과 점수는 아래 결과에서 따로 확인할 수 있습니다.</p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <!-- 1. 교과 -->
+    <section id="sec-curriculum" aria-labelledby="h-cur">
+      <div class="sec-head">
+        <h2 class="sec-title" id="h-cur"><span class="sec-no">1</span>교과 성적</h2>
+        <span class="sec-total">성취도 환산 <b class="num" id="cur-total">0.00</b> / 160</span>
+      </div>
+      <p class="hint">생활기록부의 학기별 성취도를 <b>개수로 세어</b> 넣으세요. A=5, B=4, C=3, D=2, E=1 (예체능 포함 전 과목 동일). 과목 수는 입력한 개수의 합으로 계산되고, <b>빠른 채우기는 8과목 기준</b>입니다.</p>
+      <div id="semester-list"></div>
+    </section>
+
+    <!-- 2. 비교과 -->
+    <section id="sec-comparison" aria-labelledby="h-cmp">
+      <div class="sec-head">
+        <h2 class="sec-title" id="h-cmp"><span class="sec-no">2</span>비교과 성적</h2>
+        <span class="sec-total">40점 중 <b class="num" id="cmp-total">0.00</b></span>
+      </div>
+      <p class="hint">출석·봉사는 학년별 점수의 합에 기본점수를 더하고, 행동발달·창체는 기본 5점에 학년별 가산점 1점씩을 더합니다.</p>
+
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">출석 <span class="badge">16점 만점</span></h3>
+          <span class="card-score"><b class="num" id="att-total">0.00</b> / 16</span>
+        </div>
+        <p class="card-sub">미인정 결석만 반영합니다. 지각·조퇴·결과는 3회를 결석 1일로 계산하고 2회 이하는 버립니다.</p>
+        <div class="tbl-head"><span>학년</span><span>결석(일)</span><span>지각 등(회)</span><span>점수</span></div>
+        <div id="attend-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">봉사활동 <span class="badge">8점 만점</span></h3>
+          <span class="card-score"><b class="num" id="vol-total">0.00</b> / 8</span>
+        </div>
+        <p class="card-sub">학년별 봉사 시간을 고르세요. 4시간 이상이면 만점(2.0점)입니다.</p>
+        <div class="tbl-head two"><span>학년</span><span>학년별 봉사시간</span><span>점수</span></div>
+        <div id="vol-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">행동발달상황 <span class="badge">8점 만점</span></h3>
+          <span class="card-score"><b class="num" id="beh-total">0.00</b> / 8</span>
+        </div>
+        <p class="card-sub">기본 5점. 해당 학년에 학교장 표창(효행·선행·성실·모범 등)을 받았다면 체크하세요.</p>
+        <div id="beh-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">창의적체험활동 <span class="badge">8점 만점</span></h3>
+          <span class="card-score"><b class="num" id="act-total">0.00</b> / 8</span>
+        </div>
+        <p class="card-sub">기본 5점. 학생자치회 임원이나 동아리 반장을 6개월(1학기) 이상 했다면 체크하세요.</p>
+        <div id="act-list"></div>
+      </div>
+    </section>
+
+    <!-- 3. 석차 시뮬레이션 -->
+    <section id="sec-rank" aria-labelledby="h-rank">
+      <div class="sec-head">
+        <h2 class="sec-title" id="h-rank"><span class="sec-no">3</span>석차 환산</h2>
+        <span class="sec-total">교과 <b class="num" id="rank-cur">0.00</b> / 160</span>
+      </div>
+      <p class="hint">성적표 성취도로 계산한 교과 점수는 <b>내 위치를 가늠하는 값</b>입니다. 실제 사정은 그 점수로 매긴 전교 석차의 백분율을 <b>160 − 0.96 × 석차백분율</b>로 다시 환산합니다.</p>
+      <div class="card">
+        <div class="rank-grid">
+          <div class="field">
+            <label for="in-size">학년 재적수 <span class="unit">(명)</span></label>
+            <input type="number" id="in-size" inputmode="numeric" min="10" max="999" step="1" value="200">
+          </div>
+          <div class="field">
+            <label for="in-rank">내 예상 등수 <span class="unit">(등)</span></label>
+            <input type="number" id="in-rank" inputmode="numeric" min="1" max="999" step="1" value="40">
+          </div>
+        </div>
+        <div class="pct-row">
+          <input type="range" id="in-pct" min="1" max="100" step="1" value="20" aria-label="상위 백분율">
+          <output id="pct-out" for="in-pct">상위 20%</output>
+        </div>
+        <div class="presets" id="presets">
+          <button class="preset" data-pct="1">상위 1%</button>
+          <button class="preset" data-pct="3">3%</button>
+          <button class="preset" data-pct="5">5%</button>
+          <button class="preset" data-pct="10">10%</button>
+          <button class="preset" data-pct="20">20%</button>
+          <button class="preset" data-pct="30">30%</button>
+          <button class="preset" data-pct="50">50%</button>
+        </div>
+        <div class="rank-out" id="rank-out">
+          석차백분율 <b class="num" id="rank-pct">20.00%</b> → 교과 반영 <b class="num" id="rank-score">140.80</b>점
+        </div>
+        <p class="why">전교 1등은 160점, 석차백분율 100%(최하위)는 64점이 됩니다. 같은 성취도라도 학교(재적수)와 동료 수준에 따라 환산 점수가 달라집니다.</p>
+      </div>
+    </section>
+
+    <!-- 4. 결과 -->
+    <section id="sec-result" aria-labelledby="h-res">
+      <div class="sec-head">
+        <h2 class="sec-title" id="h-res"><span class="sec-no">4</span>결과</h2>
+      </div>
+      <div class="result">
+        <div class="res-top">
+          <div>
+            <div class="res-label">사정 반영 예상 총점</div>
+            <div class="res-big num" id="res-total">0.00 <span>/ 200</span></div>
+          </div>
+          <div class="res-alt">
+            성취도 환산 기준
+            <b class="num" id="res-raw">0.00</b>
+            (교과 160 + 비교과 40)
+          </div>
+        </div>
+        <div class="bar" aria-hidden="true">
+          <i class="b1" id="bar-cur" style="width:0%"></i><i class="b2" id="bar-cmp" style="width:0%"></i>
+        </div>
+        <div class="legend"><span><i class="b1" style="background:#0b3a5b"></i>교과</span><span><i class="b2" style="background:#6f9bb5"></i>비교과</span></div>
+
+        <table class="bt">
+          <tbody id="breakdown">
+            <tr><th>교과 · 석차 환산</th><td class="num">0.00 / 160</td></tr>
+            <tr class="ref"><th>교과 · 성취도 환산</th><td class="num">0.00 / 160</td></tr>
+            <tr><th>출석</th><td class="num">0.00 / 16</td></tr>
+            <tr><th>봉사활동</th><td class="num">0.00 / 8</td></tr>
+            <tr><th>행동발달상황</th><td class="num">0.00 / 8</td></tr>
+            <tr><th>창의적체험활동</th><td class="num">0.00 / 8</td></tr>
+            <tr class="em"><th>사정 반영 합계</th><td class="num">0.00 / 200</td></tr>
+          </tbody>
+        </table>
+
+        <div class="loss">
+          <h3>학기별 손실 리포트</h3>
+          <p class="sub">각 학기 만점에서 잃은 점수입니다. 3학년은 배수가 커서 같은 손실도 반영 점수가 더 큽니다.</p>
+          <div id="loss-list"></div>
+          <p class="loss-sum" id="loss-sum">학기별 성취도를 입력하면 손실이 가장 큰 학기를 짚어 드립니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="consult" aria-labelledby="h-cta">
+      <h2 id="h-cta">우리 아이 내신 진단 · 고등 수학 선행 상담</h2>
+      <p>5학기 성적표를 가져오시면 어느 학기에서 점수를 잃었는지 함께 짚고, 고등 진학 전에 메울 부분을 정리해 드립니다. 1:1 무료 진단평가로 시작합니다.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://map.naver.com/p/entry/place/1399272396" target="_blank" rel="noopener">네이버 플레이스에서 상담</a>
+        <a class="btn ghost" href="tel:0522942121">전화 052-294-2121</a>
+      </div>
+      <p class="talk">플레이스에서 예약·상담할 수 있습니다. 주차·차량운행 안내도 있습니다.</p>
+      <p class="addr"><span>수학을집어삼키다학원 · 울산 북구 명촌11길 15 3층</span><span>명촌초 후문 옆</span></p>
+    </section>
+
+    <details class="method">
+      <summary>산출 공식과 근거 보기</summary>
+      <div class="mbody">
+        <h4>교과 (160점)</h4>
+        <dl class="fml">
+          <dt>학기 점수</dt><dd>(성취점수 합 ÷ 이수과목 수) × 배수</dd>
+          <dt>1·2학년 3개 학기</dt><dd>× 5.44 · 학기당 최대 27.20, 합계 81.60점 (51%)</dd>
+          <dt>3학년 1·2학기</dt><dd>× 7.84 · 학기당 최대 39.20, 합계 78.40점 (49%)</dd>
+          <dt>교과 반영 점수</dt><dd><b>160 − (0.96 × 석차백분율)</b>, 소수 셋째자리에서 반올림</dd>
+        </dl>
+        <p>성취도 점수는 A=5, B=4, C=3, D=2, E=1이며 예체능 교과도 같습니다. 교과 반영 점수는 학교생활기록부 성취도로 매긴 전교 석차백분율로 환산하므로, 성취도 합계(160점 만점)와 값이 다릅니다.</p>
+        <h4>비교과 (40점)</h4>
+        <dl class="fml">
+          <dt>출석 16점</dt><dd>4 + 학년별 점수 (결석 0일 4.0, 1일마다 −0.5, 8일 이상 0)<br>미인정 지각·조퇴·결과 3회 = 결석 1일, 2회 이하 버림</dd>
+          <dt>봉사 8점</dt><dd>2 + 학년별 점수 (4시간 이상 2.0 / 3시간 1.7 / 2시간 1.4 / 1시간 1.0 / 1시간 미만 0)</dd>
+          <dt>행동발달 8점</dt><dd>5 + 학년별 인성 표창 1점</dd>
+          <dt>창체 8점</dt><dd>5 + 학년별 임원·동아리 반장 1점</dd>
+        </dl>
+        <ul>
+          <li>교과는 3학년 2학기 기말고사까지, 비교과는 2026. 11. 30.까지의 기록을 반영합니다.</li>
+          <li>자유학기로 성적이 없는 학기는 교과 반영에서 빠지고, 1·2학년의 나머지 3개 학기로 채웁니다. 이 계산기는 1학년 자유학기를 제외한 1개 학기, 2학년 1·2학기, 3학년 1·2학기를 입력받습니다.</li>
+          <li>행동발달·창체 가산점은 학교 학업성적관리위원회 심의로 정해지고, 학교폭력 조치·징계를 받은 학년은 가산점 대상에서 빠집니다.</li>
+          <li>전·편입생, 검정고시 합격자, 자유학년제·조기진급 등은 요강의 별도 규정을 따릅니다.</li>
+          <li>출처: 울산광역시교육청, 「2027학년도 울산광역시 후기 일반고등학교 입학전형 요강」 (2026. 8.) Ⅴ. 내신 성적 산출 지침.</li>
+        </ul>
+        <p>이 계산기는 참고용입니다. 실제 성적은 학교의 내신 산출 결과와 전형 요강이 우선합니다.</p>
+      </div>
+    </details>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <p>2027학년도 울산광역시 후기 일반고등학교 입학전형 요강의 산출식으로 계산합니다.</p>
+      <p>수학을집어삼키다학원 · 울산 북구 명촌11길 15 3층 · 052-294-2121</p>
+      <p class="fnote"><button type="button" class="linkbtn" id="reset-all">입력한 내용 지우기</button> 입력값은 이 브라우저(기기)에만 저장됩니다. 저장이 안 되면 시크릿 모드를 끄고 다시 입력하세요.</p>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- constants (2027 울산 후기 일반고 요강) ---------- */
+  var GRADE_POINT = { A: 5, B: 4, C: 3, D: 2, E: 1 };
+  var LETTERS = ["A", "B", "C", "D", "E"];
+  var SEMS = [
+    { id: "g1",  name: "1학년", sub: "자유학기가 아닌 학기", mult: 5.44, group: "12" },
+    { id: "g2a", name: "2학년 1학기", sub: "", mult: 5.44, group: "12" },
+    { id: "g2b", name: "2학년 2학기", sub: "", mult: 5.44, group: "12" },
+    { id: "g3a", name: "3학년 1학기", sub: "반영 49%", mult: 7.84, group: "3" },
+    { id: "g3b", name: "3학년 2학기", sub: "반영 49%", mult: 7.84, group: "3" }
+  ];
+  var VOL_OPTIONS = [
+    { h: 4, label: "4시간 이상", pt: 2.0 },
+    { h: 3, label: "3시간", pt: 1.7 },
+    { h: 2, label: "2시간", pt: 1.4 },
+    { h: 1, label: "1시간", pt: 1.0 },
+    { h: 0, label: "1시간 미만", pt: 0 }
+  ];
+  var GRADES = [1, 2, 3];
+  var STORE_KEY = "ulsan-calc-2027-v1";
+
+  /* ---------- helpers ---------- */
+  function r2(x) { return Math.round((x + Number.EPSILON) * 100) / 100; }
+  function fmt(x) { return (Math.round(x * 100) / 100).toFixed(2); }
+  function clampInt(v, lo, hi, fallback) {
+    var n = parseInt(v, 10);
+    if (isNaN(n)) return fallback;
+    return Math.min(hi, Math.max(lo, n));
+  }
+
+  /* ---------- pure calculation ---------- */
+  function semesterScore(counts, mult) {
+    var sum = 0, subjects = 0;
+    for (var i = 0; i < LETTERS.length; i++) {
+      var c = counts[LETTERS[i]] || 0;
+      subjects += c;
+      sum += c * GRADE_POINT[LETTERS[i]];
+    }
+    var max = r2(5 * mult);
+    if (subjects === 0) return { subjects: 0, earned: 0, max: max, loss: max, entered: false };
+    var earned = r2((sum / subjects) * mult);
+    return { subjects: subjects, earned: earned, max: max, loss: r2(max - earned), entered: true };
+  }
+
+  function attendanceGrade(absDays, lateCount) {
+    var days = Math.max(0, Math.floor(absDays || 0)) + Math.floor(Math.max(0, Math.floor(lateCount || 0)) / 3);
+    return r2(Math.max(0, 4 - 0.5 * days));
+  }
+
+  function volunteerPoints(hours) {
+    for (var i = 0; i < VOL_OPTIONS.length; i++) {
+      if (VOL_OPTIONS[i].h === hours) return VOL_OPTIONS[i].pt;
+    }
+    return 0;
+  }
+
+  function percentile(rank, size) {
+    var p = (rank / size) * 100;
+    return r2(p);
+  }
+
+  function curriculumByPercentile(pct) {
+    var v = 160 - 0.96 * pct;
+    return r2(Math.max(64, Math.min(160, v)));
+  }
+
+  function computeAll(state) {
+    var perSem = {};
+    var curRaw = 0, entered = 0, totalLoss = 0;
+    SEMS.forEach(function (s) {
+      var r = semesterScore(state.counts[s.id] || {}, s.mult);
+      perSem[s.id] = r;
+      curRaw += r.earned;
+      if (r.entered) { entered++; totalLoss += r.loss; }
+    });
+    curRaw = r2(curRaw);
+    totalLoss = r2(totalLoss);
+
+    var attGrades = {}, attSum = 0;
+    GRADES.forEach(function (g) {
+      var v = attendanceGrade(state.attend[g].abs, state.attend[g].late);
+      attGrades[g] = v;
+      attSum += v;
+    });
+    var attendance = r2(Math.min(16, 4 + attSum));
+
+    var volSum = 0;
+    GRADES.forEach(function (g) { volSum += volunteerPoints(state.volunteer[g]); });
+    var volunteer = r2(Math.min(8, 2 + volSum));
+
+    var beh = r2(5 + GRADES.filter(function (g) { return state.behavior[g]; }).length);
+    var act = r2(5 + GRADES.filter(function (g) { return state.activity[g]; }).length);
+
+    var comparison = r2(Math.min(40, attendance + volunteer + beh + act));
+
+    var pct = percentile(state.rank, state.size);
+    var curRank = curriculumByPercentile(pct);
+
+    return {
+      perSem: perSem,
+      curriculumRaw: curRaw,
+      curriculumRank: curRank,
+      lossTotal: totalLoss,
+      entered: entered,
+      attendance: attendance,
+      attendanceGrades: attGrades,
+      volunteer: volunteer,
+      behavior: beh,
+      activity: act,
+      comparison: comparison,
+      pct: pct,
+      totalRank: r2(curRank + comparison),
+      totalRaw: r2(curRaw + comparison)
+    };
+  }
+
+  /* ---------- state ---------- */
+  function freshState() {
+    var s = { counts: {}, attend: {}, volunteer: {}, behavior: {}, activity: {}, size: 200, rank: 40 };
+    SEMS.forEach(function (sem) {
+      s.counts[sem.id] = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+    });
+    GRADES.forEach(function (g) {
+      s.attend[g] = { abs: 0, late: 0 };
+      s.volunteer[g] = 4;
+      s.behavior[g] = false;
+      s.activity[g] = false;
+    });
+    return s;
+  }
+
+  function loadState() {
+    var s = freshState();
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return s;
+      var saved = JSON.parse(raw);
+      SEMS.forEach(function (sem) {
+        if (saved.counts && saved.counts[sem.id]) {
+          LETTERS.forEach(function (L) {
+            s.counts[sem.id][L] = clampInt(saved.counts[sem.id][L], 0, 40, 0);
+          });
+        }
+      });
+      GRADES.forEach(function (g) {
+        if (saved.attend && saved.attend[g]) {
+          s.attend[g].abs = clampInt(saved.attend[g].abs, 0, 999, 0);
+          s.attend[g].late = clampInt(saved.attend[g].late, 0, 999, 0);
+        }
+        if (saved.volunteer && typeof saved.volunteer[g] === "number") {
+          var v = saved.volunteer[g];
+          s.volunteer[g] = VOL_OPTIONS.some(function (o) { return o.h === v; }) ? v : 4;
+        }
+        if (saved.behavior) s.behavior[g] = !!saved.behavior[g];
+        if (saved.activity) s.activity[g] = !!saved.activity[g];
+      });
+      s.size = clampInt(saved.size, 10, 999, 200);
+      s.rank = clampInt(saved.rank, 1, s.size, Math.max(1, Math.round(s.size * 0.2)));
+    } catch (e) { /* private mode / blocked storage */ }
+    return s;
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  var state = loadState();
+
+  /* ---------- render: semester cards ---------- */
+  var semList = document.getElementById("semester-list");
+
+  SEMS.forEach(function (sem, idx) {
+    var card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML =
+      '<div class="card-head">' +
+        '<h3 class="card-title">' + sem.name +
+          (sem.sub ? ' <span class="badge' + (sem.group === "3" ? " w49" : "") + '">' + sem.sub + '</span>' : '') +
+          ' <span class="badge">× ' + sem.mult.toFixed(2) + '</span>' +
+        '</h3>' +
+        '<span class="card-score"><b class="num" data-sem-score="' + sem.id + '">0.00</b> / <span class="num" data-sem-max="' + sem.id + '">' + fmt(5 * sem.mult) + '</span></span>' +
+      '</div>' +
+      '<p class="card-sub">성취도별 과목 수를 넣으세요.</p>' +
+      '<div class="grades" data-grades="' + sem.id + '"></div>' +
+      '<div class="card-foot">' +
+        '<span class="subjects" data-subjects="' + sem.id + '">과목 수 <b>0</b></span>' +
+        '<div class="chips">' +
+          '<button type="button" class="chip" data-fill="allA" data-sem="' + sem.id + '">올A</button>' +
+          '<button type="button" class="chip" data-fill="mix" data-sem="' + sem.id + '">A·B 반반</button>' +
+          '<button type="button" class="chip ghost" data-fill="clear" data-sem="' + sem.id + '">비우기</button>' +
+        '</div>' +
+      '</div>';
+    semList.appendChild(card);
+
+    var box = card.querySelector('[data-grades="' + sem.id + '"]');
+    LETTERS.forEach(function (L) {
+      var row = document.createElement("div");
+      row.className = "grow";
+      row.innerHTML =
+        '<span class="gl' + (L === "E" ? " e" : "") + '">' + L + '</span>' +
+        '<span class="gp">' + GRADE_POINT[L] + '점</span>' +
+        '<span class="stepper">' +
+          '<button type="button" class="st-btn" data-step="-1" data-sem="' + sem.id + '" data-letter="' + L + '" aria-label="' + sem.name + ' ' + L + ' 빼기">−</button>' +
+          '<span class="st-val zero" data-count="' + sem.id + '-' + L + '">0</span>' +
+          '<button type="button" class="st-btn" data-step="1" data-sem="' + sem.id + '" data-letter="' + L + '" aria-label="' + sem.name + ' ' + L + ' 더하기">+</button>' +
+        '</span>';
+      box.appendChild(row);
+    });
+  });
+
+  /* ---------- render: comparison rows ---------- */
+  var attendList = document.getElementById("attend-list");
+  var volList = document.getElementById("vol-list");
+  var behList = document.getElementById("beh-list");
+  var actList = document.getElementById("act-list");
+
+  GRADES.forEach(function (g) {
+    var row = document.createElement("div");
+    row.className = "arow";
+    row.innerHTML =
+      '<span class="lbl">' + g + '학년</span>' +
+      '<input type="number" inputmode="numeric" min="0" max="999" step="1" value="0" data-att="abs" data-grade="' + g + '" aria-label="' + g + '학년 미인정 결석 일수">' +
+      '<input type="number" inputmode="numeric" min="0" max="999" step="1" value="0" data-att="late" data-grade="' + g + '" aria-label="' + g + '학년 미인정 지각 조퇴 결과 횟수">' +
+      '<span class="pt" data-att-score="' + g + '">4.00</span>';
+    attendList.appendChild(row);
+
+    var vrow = document.createElement("div");
+    vrow.className = "arow two";
+    var opts = VOL_OPTIONS.map(function (o) {
+      return '<option value="' + o.h + '">' + o.label + '</option>';
+    }).join("");
+    vrow.innerHTML =
+      '<span class="lbl">' + g + '학년</span>' +
+      '<select data-vol="' + g + '" aria-label="' + g + '학년 봉사활동 시간">' + opts + '</select>' +
+      '<span class="pt" data-vol-score="' + g + '">2.00</span>';
+    volList.appendChild(vrow);
+
+    var brow = document.createElement("div");
+    brow.className = "crow";
+    brow.innerHTML =
+      '<label for="beh-' + g + '"><input type="checkbox" id="beh-' + g + '" data-beh="' + g + '"> ' + g + '학년 인성 표창</label>' +
+      '<span class="pt" data-beh-score="' + g + '">+0</span>';
+    behList.appendChild(brow);
+
+    var arow = document.createElement("div");
+    arow.className = "crow";
+    arow.innerHTML =
+      '<label for="act-' + g + '"><input type="checkbox" id="act-' + g + '" data-act="' + g + '"> ' + g + '학년 임원·동아리 반장</label>' +
+      '<span class="pt" data-act-score="' + g + '">+0</span>';
+    actList.appendChild(arow);
+  });
+
+  /* ---------- inputs: bind ---------- */
+  function bindSemesterControls() {
+    semList.addEventListener("click", function (e) {      var btn = e.target.closest("button");
+      if (!btn) return;
+      var sem = btn.getAttribute("data-sem");
+
+      if (btn.hasAttribute("data-step")) {
+        var L = btn.getAttribute("data-letter");
+        var d = parseInt(btn.getAttribute("data-step"), 10);
+        var cur = state.counts[sem][L] || 0;
+        state.counts[sem][L] = Math.min(40, Math.max(0, cur + d));
+      } else {
+        var fill = btn.getAttribute("data-fill");
+        var counts = state.counts[sem];
+        var total = LETTERS.reduce(function (a, L) { return a + (counts[L] || 0); }, 0);
+        var n = total > 0 ? total : 8;
+        if (fill === "allA") {
+          LETTERS.forEach(function (L) { counts[L] = 0; });
+          counts.A = n;
+        } else if (fill === "mix") {
+          LETTERS.forEach(function (L) { counts[L] = 0; });
+          counts.A = Math.ceil(n / 2);
+          counts.B = n - counts.A;
+        } else if (fill === "clear") {
+          LETTERS.forEach(function (L) { counts[L] = 0; });
+        }
+      }
+      saveState();
+      render();
+    });
+  }
+
+  function bindComparison() {
+    document.addEventListener("input", function (e) {
+      var el = e.target;
+      if (el.hasAttribute && el.hasAttribute("data-att")) {
+        var g = parseInt(el.getAttribute("data-grade"), 10);
+        var key = el.getAttribute("data-att");
+        state.attend[g][key] = clampInt(el.value, 0, 999, 0);
+        saveState();
+        render();
+      }
+    });
+    document.addEventListener("change", function (e) {
+      var el = e.target;
+      if (el.hasAttribute && el.hasAttribute("data-att")) {
+        var g = parseInt(el.getAttribute("data-grade"), 10);
+        el.value = state.attend[g][el.getAttribute("data-att")];
+      }
+      if (el.hasAttribute && el.hasAttribute("data-vol")) {
+        state.volunteer[parseInt(el.getAttribute("data-vol"), 10)] = parseInt(el.value, 10);
+        saveState();
+        render();
+      }
+      if (el.hasAttribute && el.hasAttribute("data-beh")) {
+        state.behavior[parseInt(el.getAttribute("data-beh"), 10)] = el.checked;
+        saveState();
+        render();
+      }
+      if (el.hasAttribute && el.hasAttribute("data-act")) {
+        state.activity[parseInt(el.getAttribute("data-act"), 10)] = el.checked;
+        saveState();
+        render();
+      }
+    });
+  }
+
+  /* ---------- rank controls ---------- */
+  var inSize = document.getElementById("in-size");
+  var inRank = document.getElementById("in-rank");
+  var inPct = document.getElementById("in-pct");
+  var pctOut = document.getElementById("pct-out");
+
+  inSize.addEventListener("change", function () {
+    state.size = clampInt(inSize.value, 10, 999, 200);
+    inSize.value = state.size;
+    state.rank = Math.min(state.rank, state.size);
+    inRank.max = String(state.size);
+    inRank.value = state.rank;
+    inPct.value = String(Math.max(1, Math.round((state.rank / state.size) * 100)));
+    saveState();
+    render();
+  });
+  inRank.addEventListener("change", function () {
+    state.rank = clampInt(inRank.value, 1, state.size, 1);
+    inRank.value = state.rank;
+    inPct.value = String(Math.max(1, Math.round((state.rank / state.size) * 100)));
+    saveState();
+    render();
+  });
+  inPct.addEventListener("input", function () {
+    var pct = clampInt(inPct.value, 1, 100, 20);
+    state.rank = Math.min(state.size, Math.max(1, Math.round((pct / 100) * state.size)));
+    inRank.value = state.rank;
+    saveState();
+    render();
+  });
+  document.getElementById("presets").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-pct]");
+    if (!b) return;
+    var pct = parseInt(b.getAttribute("data-pct"), 10);
+    inPct.value = String(pct);
+    state.rank = Math.min(state.size, Math.max(1, Math.round((pct / 100) * state.size)));
+    inRank.value = state.rank;
+    saveState();
+    render();
+  });
+
+  /* ---------- render values ---------- */
+  var el = {
+    heroTotal: document.getElementById("hero-total"),
+    heroCur: document.getElementById("hero-cur"),
+    heroCmp: document.getElementById("hero-cmp"),
+    heroChip: document.getElementById("hero-chip"),
+    curTotal: document.getElementById("cur-total"),
+    cmpTotal: document.getElementById("cmp-total"),
+    attTotal: document.getElementById("att-total"),
+    volTotal: document.getElementById("vol-total"),
+    behTotal: document.getElementById("beh-total"),
+    actTotal: document.getElementById("act-total"),
+    rankCur: document.getElementById("rank-cur"),
+    rankPct: document.getElementById("rank-pct"),
+    rankScore: document.getElementById("rank-score"),
+    resTotal: document.getElementById("res-total"),
+    resRaw: document.getElementById("res-raw"),
+    barCur: document.getElementById("bar-cur"),
+    barCmp: document.getElementById("bar-cmp"),
+    breakdown: document.getElementById("breakdown"),
+    lossList: document.getElementById("loss-list"),
+    lossSum: document.getElementById("loss-sum"),
+    barTotal: document.getElementById("bar-total"),
+    barSub: document.getElementById("bar-sub"),
+    topbar: document.getElementById("topbar")
+  };
+
+  function render() {
+    var p = computeAll(state);
+
+    // semester cards
+    SEMS.forEach(function (sem) {
+      var r = p.perSem[sem.id];
+      var sc = document.querySelector('[data-sem-score="' + sem.id + '"]');
+      if (sc) sc.textContent = fmt(r.earned);
+      LETTERS.forEach(function (L) {
+        var v = state.counts[sem.id][L] || 0;
+        var node = document.querySelector('[data-count="' + sem.id + '-' + L + '"]');
+        if (node) {
+          node.textContent = String(v);
+          node.classList.toggle("zero", v === 0);
+        }
+        var minus = document.querySelector('button[data-step="-1"][data-sem="' + sem.id + '"][data-letter="' + L + '"]');
+        if (minus) minus.disabled = v === 0;
+        var plus = document.querySelector('button[data-step="1"][data-sem="' + sem.id + '"][data-letter="' + L + '"]');
+        if (plus) plus.disabled = v >= 40;
+      });
+      var subj = document.querySelector('[data-subjects="' + sem.id + '"]');
+      if (subj) {
+        if (r.subjects > 0) {
+          subj.classList.remove("empty");
+          subj.innerHTML = "과목 수 <b>" + r.subjects + "</b>" + (r.subjects < 2 ? " · 1과목" : "");
+        } else {
+          subj.classList.add("empty");
+          subj.innerHTML = "아직 입력 전";
+        }
+      }
+    });
+
+    // comparison
+    GRADES.forEach(function (g) {
+      var av = p.attendanceGrades[g];
+      var as = document.querySelector('[data-att-score="' + g + '"]');
+      if (as) {
+        as.textContent = fmt(av);
+        as.classList.toggle("dim", av === 4);
+      }
+      var vv = volunteerPoints(state.volunteer[g]);
+      var vs = document.querySelector('[data-vol-score="' + g + '"]');
+      if (vs) {
+        vs.textContent = fmt(vv);
+        vs.classList.toggle("dim", vv === 2);
+      }
+      var bs = document.querySelector('[data-beh-score="' + g + '"]');
+      if (bs) {
+        var on = state.behavior[g];
+        bs.textContent = on ? "+1" : "+0";
+        bs.classList.toggle("on", on);
+      }
+      var acs = document.querySelector('[data-act-score="' + g + '"]');
+      if (acs) {
+        var aon = state.activity[g];
+        acs.textContent = aon ? "+1" : "+0";
+        acs.classList.toggle("on", aon);
+      }
+    });
+
+    el.curTotal.textContent = fmt(p.curriculumRaw);
+    el.cmpTotal.textContent = fmt(p.comparison);
+    el.attTotal.textContent = fmt(p.attendance);
+    el.volTotal.textContent = fmt(p.volunteer);
+    el.behTotal.textContent = fmt(p.behavior);
+    el.actTotal.textContent = fmt(p.activity);
+
+    el.heroTotal.textContent = fmt(p.totalRank);
+    el.heroCur.textContent = fmt(p.curriculumRank);
+    el.heroCmp.textContent = fmt(p.comparison);
+    var pctShown = Math.round(p.pct);
+    el.heroChip.textContent = "상위 " + pctShown + "% 가정";
+
+    el.rankPct.textContent = fmt(p.pct) + "%";
+    el.rankScore.textContent = fmt(p.curriculumRank);
+    el.rankCur.textContent = fmt(p.curriculumRank);
+    pctOut.textContent = "상위 " + pctShown + "%";
+
+    document.querySelectorAll("#presets .preset").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(parseInt(b.getAttribute("data-pct"), 10) === pctShown));
+    });
+
+    el.resTotal.innerHTML = fmt(p.totalRank) + ' <span>/ 200</span>';
+    el.resRaw.textContent = fmt(p.totalRaw);
+
+    el.barCur.style.width = (p.totalRank > 0 ? (p.curriculumRank / 200) * 100 : 0) + "%";
+    el.barCmp.style.width = (p.totalRank > 0 ? (p.comparison / 200) * 100 : 0) + "%";
+
+    el.breakdown.innerHTML =
+      '<tr><th>교과 · 석차 환산</th><td class="num">' + fmt(p.curriculumRank) + ' / 160</td></tr>' +
+      '<tr class="ref"><th>교과 · 성취도 환산 (' + p.entered + '/5학기)</th><td class="num">' + fmt(p.curriculumRaw) + ' / 160</td></tr>' +
+      '<tr><th>출석</th><td class="num">' + fmt(p.attendance) + ' / 16</td></tr>' +
+      '<tr><th>봉사활동</th><td class="num">' + fmt(p.volunteer) + ' / 8</td></tr>' +
+      '<tr><th>행동발달상황</th><td class="num">' + fmt(p.behavior) + ' / 8</td></tr>' +
+      '<tr><th>창의적체험활동</th><td class="num">' + fmt(p.activity) + ' / 8</td></tr>' +
+      '<tr class="em"><th>사정 반영 합계</th><td class="num">' + fmt(p.totalRank) + ' / 200</td></tr>';
+
+    // loss report
+    var rows = SEMS.map(function (sem) {
+      var r = p.perSem[sem.id];
+      return { sem: sem, r: r };
+    });
+    var worst = null;
+    rows.forEach(function (x) {
+      if (x.r.entered && (!worst || x.r.loss > worst.r.loss)) worst = x;
+    });
+
+    el.lossList.innerHTML = rows.map(function (x) {
+      var pctW = x.r.max > 0 ? (x.r.loss / x.r.max) * 100 : 0;
+      var isWorst = worst && x.sem.id === worst.sem.id && x.r.loss > 0;
+      if (!x.r.entered) {
+        return '<div class="lrow none"><span class="nm">' + x.sem.name + '</span><span class="ltrack"><i style="width:0%"></i></span><span class="vl">미입력</span></div>';
+      }
+      if (x.r.loss === 0) {
+        return '<div class="lrow zero"><span class="nm">' + x.sem.name + '</span><span class="ltrack"><i style="width:0%"></i></span><span class="vl">만점</span></div>';
+      }
+      return '<div class="lrow' + (isWorst ? " worst" : "") + '"><span class="nm">' + x.sem.name + '</span>' +
+        '<span class="ltrack"><i style="width:' + pctW.toFixed(1) + '%"></i></span>' +
+        '<span class="vl num">−' + fmt(x.r.loss) + '</span></div>';
+    }).join("");
+
+    if (p.entered === 0) {
+      el.lossSum.innerHTML = "학기별 성취도를 입력하면 손실이 가장 큰 학기를 짚어 드립니다.";
+    } else if (!worst || worst.r.loss === 0) {
+      el.lossSum.innerHTML = "입력한 " + p.entered + "개 학기 모두 만점이면 교과 손실이 없습니다.";
+    } else {
+      el.lossSum.innerHTML = "가장 많이 잃은 학기는 <b>" + worst.sem.name + "</b>, 만점 대비 <b>−" + fmt(worst.r.loss) + "점</b>입니다. " +
+        "5학기 교과 손실 합계는 <b>−" + fmt(p.lossTotal) + "점</b>" + (p.entered < 5 ? " (미입력 " + (5 - p.entered) + "개 학기 제외)" : "") + "입니다.";
+    }
+
+    el.barTotal.textContent = fmt(p.totalRank);
+    el.barSub.textContent = "교과 " + fmt(p.curriculumRank) + " · 비교과 " + fmt(p.comparison);
+  }
+
+  /* ---------- topbar visibility ---------- */
+  var hero = document.getElementById("hero");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      var e = entries[0];
+      el.topbar.hidden = e.isIntersecting;
+    }, { rootMargin: "-10px 0px 0px 0px", threshold: 0 }).observe(hero);
+  }
+
+  /* ---------- init ---------- */
+  inSize.value = state.size;
+  inRank.max = String(state.size);
+  inRank.value = state.rank;
+  inPct.value = String(Math.max(1, Math.round((state.rank / state.size) * 100)));
+
+  // reflect loaded state into inputs
+  GRADES.forEach(function (g) {
+    var a = document.querySelector('input[data-att="abs"][data-grade="' + g + '"]');
+    var l = document.querySelector('input[data-att="late"][data-grade="' + g + '"]');
+    if (a) a.value = state.attend[g].abs;
+    if (l) l.value = state.attend[g].late;
+    var v = document.querySelector('select[data-vol="' + g + '"]');
+    if (v) v.value = String(state.volunteer[g]);
+    var b = document.getElementById("beh-" + g);
+    if (b) b.checked = state.behavior[g];
+    var c = document.getElementById("act-" + g);
+    if (c) c.checked = state.activity[g];
+  });
+
+  bindSemesterControls();
+  bindComparison();
+
+  document.getElementById("reset-all").addEventListener("click", function () {
+    if (!window.confirm("입력한 성적과 비교과 기록을 모두 지울까요?")) return;
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    window.location.reload();
+  });
+
+  render();
+
+  /* ---------- test surface ---------- */
+  window.UlsanCalc = {
+    state: state,
+    compute: computeAll,
+    semesterScore: semesterScore,
+    attendanceGrade: attendanceGrade,
+    volunteerPoints: volunteerPoints,
+    percentile: percentile,
+    curriculumByPercentile: curriculumByPercentile,
+    render: render,
+    r2: r2,
+    SEMS: SEMS,
+    freshState: freshState
+  };
+})();
+</script>
+</body>
+</html>
