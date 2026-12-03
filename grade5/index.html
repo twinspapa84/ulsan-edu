@@ -330,6 +330,10 @@
   }
   .linkbtn:active{background:#f1efe9;}
 
+  .pager{display:flex;gap:8px;margin:14px 0 0;}
+  .pager a{flex:1 1 0;text-align:center;text-decoration:none;font-size:12.5px;line-height:1.3;padding:9px 8px;border:1px solid var(--line-2);border-radius:999px;background:#fff;color:var(--ink-2);display:flex;align-items:center;justify-content:center;min-height:40px;}
+  .pager a[aria-current="page"]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600;}
+  .pager.bottom{margin:22px 0 0;}
   @media (min-width:600px){
     h1{font-size:32px;}
     .hero-score strong{font-size:52px;}
@@ -540,7 +544,7 @@
             <button type="button" data-grade="4" aria-pressed="false"><b>4등급</b><small>~90%</small></button>
             <button type="button" data-grade="5" aria-pressed="false"><b>5등급</b><small>~100%</small></button>
           </div>
-          <p class="cap">성적표에 적힌 등급을 누르면 그 등급 안에서 옛 9등급이 어디까지 섞이는지 보여 줍니다.</p>
+          <p class="cap" id="grade-cap">성적표에 적힌 등급을 누르면 그 등급 안에서 옛 9등급이 어디까지 섞이는지 보여 줍니다.</p>
         </div>
       </div>
     </section>
