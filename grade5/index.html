@@ -856,6 +856,14 @@
       $("range9").style.width = (band[2] - band[1]) + "%";
     }
 
+    /* 옛 9등급 막대에서 겹치는 칸 강조 */
+    var segs = $("track9").getElementsByTagName("i");
+    for (i = 0; i < segs.length; i++) {
+      var sb = B9[i];
+      var hit = Math.min(hi, sb[2]) - Math.max(lo, sb[1]) > 0.01;
+      segs[i].className = hit ? "m9 on" : "m9";
+    }
+
     var rows = [
       ["5등급제 등급", g + "등급"],
       ["석차백분율", exact ? f1(point) + "%" : lo + "~" + hi + "%"],
