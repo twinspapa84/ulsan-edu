@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리 아이 수학 구멍 진단기 | 수학을집어삼키다학원</title>
+<meta name="description" content="학년과 요즘 막히는 단원을 고르면, 먼저 확인할 이전 단원과 겨울방학 복습 순서를 알려 드립니다. 30초 자가 체크 포함. 이름·연락처를 받지 않고 서버에 저장하지 않습니다.">
+<meta name="theme-color" content="#0b3a5b">
+<meta name="format-detection" content="telephone=no">
+<style>
+  :root{
+    --ink:#122a40;
+    --ink-2:#41576d;
+    --muted:#71808f;
+    --line:#e3e0d7;
+    --line-2:#d3cfc3;
+    --paper:#f6f5f1;
+    --card:#ffffff;
+    --navy:#0b3a5b;
+    --navy-deep:#082a42;
+    --accent:#a96a1e;
+    --accent-soft:#f4ead9;
+    --ok:#1c6b52;
+    --warn:#a8432a;
+    --radius:12px;
+    --pad:16px;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;}
+  a{color:var(--navy);}
+  .skip{position:absolute;left:-9999px;}
+  .skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:99;}
+
+  /* 한글 단어가 중간에 끊기지 않게 */
+  h1,h2,h3,h4,p,li,button,a,summary,dt,dd,strong,small{word-break:keep-all;}
+
+  /* ---------- top rule + masthead ---------- */
+  .rule{height:4px;background:var(--navy);}
+  .wrap{max-width:640px;margin:0 auto;padding:0 18px;}
+  .masthead{padding:22px 0 4px;}
+  .eyebrow{
+    font-size:12px;letter-spacing:.02em;color:var(--ink-2);
+    display:flex;align-items:center;gap:8px;margin:0 0 10px;
+  }
+  .eyebrow::before{content:"";width:18px;height:1px;background:var(--line-2);display:inline-block;}
+  h1{
+    font-size:27px;line-height:1.28;margin:0 0 8px;letter-spacing:-.02em;font-weight:700;color:var(--navy-deep);
+  }
+  .lede{margin:0;font-size:14px;color:var(--ink-2);}
+  .basis{margin:6px 0 0;font-size:12px;color:var(--muted);}
+
+  /* ---------- page nav ---------- */
+  .pager{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0 0;}
+  .pager a{
+    text-align:center;text-decoration:none;font-size:11.5px;line-height:1.3;letter-spacing:-.02em;
+    padding:8px 5px;border:1px solid var(--line-2);border-radius:999px;background:#fff;color:var(--ink-2);
+    display:flex;align-items:center;justify-content:center;min-height:42px;word-break:keep-all;
+  }
+  .pager a[aria-current="page"]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600;}
+  .pager.bottom{margin:20px 0 0;}
+
+  /* ---------- sections ---------- */
+  main{padding-bottom:8px;}
+  section{margin:26px 0 0;}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:8px;}
+  .sec-title{display:flex;align-items:center;gap:9px;margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.4;}
+  .sec-no{
+    display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+    width:22px;height:22px;border-radius:4px;background:var(--navy);color:#fff;
+    font-size:12px;font-weight:700;
+  }
+  .hint{margin:0 0 12px;font-size:12.5px;line-height:1.6;color:var(--muted);}
+  .hint b{color:var(--ink-2);font-weight:600;}
+
+  /* ---------- grade picker ---------- */
+  .gpick{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .gbtn{
+    appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;
+    display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+    background:#fff;border:1px solid var(--line-2);border-radius:12px;
+    padding:12px 14px;color:var(--ink);text-align:left;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .gbtn strong{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.3;}
+  .gbtn small{font-size:11.5px;color:var(--muted);line-height:1.4;}
+  .gbtn:active{background:#f1efe9;}
+  .gbtn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .gbtn[aria-pressed="true"] small{color:#bcd2e2;}
+
+  /* ---------- unit picker ---------- */
+  .upick{display:flex;flex-wrap:wrap;gap:7px;}
+  .ubtn{
+    appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;
+    font-size:13.5px;line-height:1.35;letter-spacing:-.01em;
+    padding:9px 13px;border-radius:999px;border:1px solid var(--line-2);
+    background:#fff;color:var(--ink);text-align:left;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .ubtn:active{background:#f1efe9;}
+  .ubtn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600;}
+  .pick-empty{
+    margin:0;padding:14px;border:1px dashed var(--line-2);border-radius:10px;
+    font-size:13px;color:var(--muted);background:#fbfaf7;line-height:1.6;
+  }
+
+  /* ---------- result ---------- */
+  .diag{background:#fff;border:1px solid var(--line-2);border-radius:14px;padding:16px 15px 14px;}
+  .diag-kicker{
+    display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+    font-size:11.5px;color:var(--ink-2);margin:0 0 6px;
+  }
+  .diag-kicker .dot{width:4px;height:4px;border-radius:50%;background:var(--line-2);display:inline-block;}
+  .diag h2{font-size:19px;line-height:1.4;letter-spacing:-.02em;margin:0 0 4px;color:var(--navy-deep);}
+  .diag .sub{margin:0 0 12px;font-size:12.5px;color:var(--muted);line-height:1.6;}
+
+  .chain{display:block;margin:0;padding:0;list-style:none;}
+  .chnow{
+    display:grid;grid-template-columns:26px 1fr auto;gap:9px;align-items:center;
+    background:var(--accent-soft);border:1px solid #e8d7bd;border-radius:10px;
+    padding:10px 11px;margin:0 0 2px;
+  }
+  .chnow .no{
+    display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+    border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;
+  }
+  .chnow .nm{font-size:15px;font-weight:700;line-height:1.35;color:#5d3a10;}
+  .chnow .nm small{display:block;font-size:11px;font-weight:500;color:#8a5314;letter-spacing:0;}
+  .chrow{
+    display:grid;grid-template-columns:26px 1fr auto;gap:9px;align-items:center;
+    padding:10px 11px;border-top:1px solid #f0eee7;margin:0;
+  }
+  .chrow .no{
+    display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+    border-radius:6px;background:#f4f2ec;border:1px solid var(--line);color:var(--ink-2);
+    font-size:12px;font-weight:700;
+  }
+  .chrow .nm{font-size:14.5px;font-weight:600;line-height:1.35;}
+  .chrow .nm small{display:block;font-size:11px;font-weight:400;color:var(--muted);}
+  .chrow .gr{
+    font-size:11px;color:var(--ink-2);background:#f8f7f3;border:1px solid var(--line);
+    border-radius:999px;padding:2px 8px;white-space:nowrap;line-height:1.5;
+  }
+
+  /* ---------- self check ---------- */
+  .subsec{margin:18px 0 0;}
+  .sh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 2px;}
+  .sh h3{font-size:14px;font-weight:700;margin:0;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;}
+  .sh .tag{font-size:10.5px;font-weight:600;color:var(--ink-2);background:#f1efe9;border:1px solid var(--line);border-radius:999px;padding:1px 7px;}
+  .sh + .hint{margin:0 0 9px;font-size:12px;}
+  .checks{display:grid;gap:8px;}
+  .chk{border:1px solid var(--line);border-radius:10px;padding:12px 12px 11px;background:#fcfbf8;}
+  .chk .k{font-size:11px;color:var(--muted);margin:0 0 2px;}
+  .chk .q{font-size:15px;font-weight:600;line-height:1.5;margin:0 0 10px;color:var(--ink);}
+  .ansbtn{
+    appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;
+    font-size:12px;font-weight:600;color:var(--navy);background:#fff;
+    border:1px solid var(--line-2);border-radius:8px;padding:7px 12px;min-height:34px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .ansbtn:active{background:#f1efe9;}
+  .ansbtn[aria-expanded="true"]{background:#eef3f7;border-color:#b9cbd9;}
+  .ans{
+    margin:10px 0 0;padding:10px 11px;background:#fff;border:1px solid var(--line);
+    border-left:3px solid var(--navy);border-radius:6px;
+    font-size:13px;line-height:1.65;color:var(--ink-2);
+  }
+  .ans b{color:var(--navy-deep);font-size:14px;}
+  .ans span{display:block;margin-top:3px;font-size:12px;color:var(--muted);}
+
+  /* ---------- review order ---------- */
+  .rv{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:rv;}
+  .rv li{
+    display:grid;grid-template-columns:22px 1fr;gap:9px;align-items:start;
+    font-size:13.5px;line-height:1.55;color:var(--ink-2);
+  }
+  .rv li::before{
+    counter-increment:rv;content:counter(rv);
+    display:inline-flex;align-items:center;justify-content:center;
+    width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;
+    font-size:11.5px;font-weight:700;line-height:1;
+  }
+  .rv li b{color:var(--ink);font-weight:600;}
+  .rv li em{display:block;font-style:normal;font-size:12px;color:var(--muted);}
+
+  .g-note{
+    margin:14px 0 0;padding:10px 11px;background:#f8f7f3;border:1px solid var(--line);
+    border-radius:10px;font-size:11.5px;line-height:1.65;color:var(--ink-2);
+  }
+
+  /* ---------- CTA ---------- */
+  .consult{
+    margin:28px 0 0;background:var(--navy-deep);color:#fff;border-radius:14px;padding:20px 18px;
+  }
+  .consult h2{margin:0 0 8px;font-size:17px;line-height:1.4;letter-spacing:-.01em;}
+  .consult p{margin:0 0 14px;font-size:13px;line-height:1.65;color:#c7d8e4;}
+  .consult .btns{display:flex;flex-direction:column;gap:8px;}
+  .btn{
+    display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;
+    font-size:14.5px;font-weight:600;text-decoration:none;letter-spacing:-.01em;
+  }
+  .btn.primary{background:#fff;color:var(--navy-deep);}
+  .btn.ghost{border:1px solid rgba(255,255,255,.42);color:#fff;}
+  .consult .addr{margin:14px 0 0;font-size:11.5px;color:#9fb9cb;line-height:1.6;word-break:keep-all;}
+  .consult .addr span{display:block;}
+  .consult .talk{margin:6px 0 0;font-size:11.5px;color:#9fb9cb;}
+
+  /* ---------- method / footer ---------- */
+  details.method{
+    margin:20px 0 0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:0 16px;
+  }
+  details.method summary{
+    cursor:pointer;list-style:none;padding:14px 0;font-size:13.5px;font-weight:600;color:var(--ink);
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  details.method summary::-webkit-details-marker{display:none;}
+  details.method summary::after{content:"+";font-size:18px;color:var(--muted);font-weight:400;line-height:1;}
+  details.method[open] summary::after{content:"–";}
+  .mbody{padding:0 0 16px;font-size:12px;color:var(--ink-2);line-height:1.75;}
+  .mbody h4{margin:14px 0 4px;font-size:12px;color:var(--ink);font-weight:700;}
+  .mbody p{margin:0 0 6px;}
+  .mbody ul{margin:0;padding-left:16px;}
+  .mbody li{margin-bottom:3px;}
+  footer{padding:22px 0 34px;font-size:11px;color:var(--muted);line-height:1.65;}
+  footer p{margin:0 0 4px;}
+  .fnote{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px!important;font-size:11.5px;}
+  .linkbtn{
+    appearance:none;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);
+    font-family:inherit;font-size:11.5px;padding:6px 10px;border-radius:6px;cursor:pointer;
+  }
+  .linkbtn:active{background:#f1efe9;}
+  .noscript{
+    margin:16px 0 0;padding:12px 14px;background:#fff;border:1px solid var(--line-2);
+    border-radius:10px;font-size:13px;color:var(--ink-2);line-height:1.65;
+  }
+
+  @media (min-width:600px){
+    h1{font-size:32px;}
+    .consult .btns{flex-direction:row;}
+    .consult .btns .btn{flex:1;}
+    .gpick{grid-template-columns:repeat(4,1fr);}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    html{scroll-behavior:smooth;}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="rule"></div>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">수학을집어삼키다학원 · 울산 북구</p>
+    <h1>우리 아이 수학<br>구멍 진단기</h1>
+    <p class="lede">막히는 단원을 고르면, 그 아래에서 비어 있을 수 있는 단원과 복습 순서를 알려 드려요.</p>
+    <p class="basis">학년 → 단원 → 결과, 세 번이면 끝납니다 · 2022 개정 교육과정 공개 단원명 기준</p>
+    <nav class="pager" aria-label="학원 도구 이동">
+      <a href="../">2027 고입 내신</a>
+      <a href="../grade5/">고교 5등급제</a>
+      <a href="./" aria-current="page">수학 구멍 진단기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <!-- 1. 학년 -->
+    <section aria-labelledby="h-grade">
+      <div class="sec-head">
+        <h2 class="sec-title" id="h-grade"><span class="sec-no">1</span>지금 학년을 골라 주세요</h2>
+      </div>
+      <p class="hint">겨울방학 기준으로 <b>올라갈 학년</b>도 함께 표시했어요.</p>
+      <div class="gpick" id="gpick" role="group" aria-label="학년 선택"></div>
+      <p class="basis" id="cur-basis" hidden></p>
+    </section>
+
+    <!-- 2. 단원 -->
+    <section aria-labelledby="h-unit">
+      <div class="sec-head">
+        <h2 class="sec-title" id="h-unit"><span class="sec-no">2</span>요즘 가장 막히는 단원은?</h2>
+      </div>
+      <p class="hint">하나만 골라 주세요.</p>
+      <div class="upick" id="upick" role="group" aria-label="단원 선택"></div>
+      <p class="pick-empty" id="pick-empty">1번에서 학년을 고르면 그 학년 단원이 나옵니다.</p>
+    </section>
+
+    <!-- 3. 결과 -->
+    <section id="result-sec" aria-labelledby="h-result" hidden>
+      <div class="diag" id="result" aria-live="polite">
+        <p class="diag-kicker">
+          <span id="r-grade">초6</span><span class="dot"></span><span id="r-next">예비 중1</span>
+        </p>
+        <h2 id="h-result">진단 결과</h2>
+        <p class="sub" id="r-sub">아래 순서대로 확인해 보세요.</p>
+
+        <ul class="chain" id="r-chain" aria-label="단원 연결"></ul>
+
+        <div class="subsec">
+          <div class="sh">
+            <h3>30초 자가 체크</h3>
+            <span class="tag">자체 제작 문항</span>
+          </div>
+          <p class="hint">머릿속으로 풀어 본 뒤 정답을 눌러 보세요. 한 문항이라도 막히면 그 단원부터예요.</p>
+          <div class="checks" id="r-checks"></div>
+        </div>
+
+        <div class="subsec">
+          <div class="sh">
+            <h3>겨울방학 복습 순서</h3>
+          </div>
+          <p class="hint">선행보다 이 순서가 먼저예요.</p>
+          <ol class="rv" id="r-rv"></ol>
+        </div>
+
+        <p class="g-note" id="r-note" hidden></p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="consult" aria-labelledby="h-cta">
+      <h2 id="h-cta">여기까지 해도 막힌다면, 1:1 진단으로 확인하세요</h2>
+      <p>이 진단은 참고용이에요. 두 문항으로는 계산 실수와 개념 결손을 나눠 보기 어렵습니다. 학원에서 짧은 진단 테스트와 상담으로 지금 아이에게 필요한 단원을 함께 짚어 드립니다.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://m.place.naver.com/place/1399272396/home" target="_blank" rel="noopener">네이버 플레이스에서 상담</a>
+        <a class="btn ghost" href="tel:0522942121">전화 052-294-2121</a>
+      </div>
+      <p class="talk">플레이스에서 예약·상담할 수 있습니다. 주차·차량운행 안내도 있습니다.</p>
+      <p class="addr"><span>수학을집어삼키다학원 · 울산 북구 명촌11길 15 3층</span><span>명촌초 후문 옆</span></p>
+    </section>
+
+    <details class="method">
+      <summary>진단 기준과 근거 보기</summary>
+      <div class="mbody">
+        <h4>단원 연결 기준</h4>
+        <p>교육부 고시 제2022-33호 [별책 8] 수학과 교육과정의 공개된 단원명과 성취기준 흐름을 참고해, 한 단원이 막힐 때 먼저 확인할 이전 단원을 정리했습니다. 학년·학기별 배치는 학교와 교과서에 따라 조금씩 다르고, 단원 이름도 교과서마다 다를 수 있습니다.</p>
+        <p>지금 중3은 중학교까지 이전 교육과정으로 배웠고, 고1부터 2022 개정 교육과정을 적용받습니다. 그래서 중3은 두 교육과정의 차이가 나는 부분을 결과 아래에 따로 적어 두었습니다.</p>
+        <h4>30초 자가 체크 문항</h4>
+        <p>학원에서 직접 만든 문항입니다. 시중 교재나 기출 문제를 옮기지 않았습니다. 계산 속도보다 아이들이 자주 틀리는 지점(부호, 분모, 이항, 부등호 방향, 단위, 닮음비의 제곱)을 확인하는 데 초점을 뒀습니다.</p>
+        <h4>이 진단이 말해 주지 않는 것</h4>
+        <ul>
+          <li>두 문항으로는 계산 실수와 개념 결손을 구분하지 못합니다.</li>
+          <li>한 단원이 막히는 원인이 꼭 그 아래 단원만은 아닙니다. 집중력, 문제 읽기, 시간 관리도 영향을 줍니다.</li>
+          <li>정확한 학습 수준과 보완 계획은 1:1 상담·진단 테스트를 통해 확인해 주세요.</li>
+        </ul>
+        <h4>개인정보</h4>
+        <p>이름·연락처·학교 등 개인정보를 받지 않습니다. 고른 학년과 단원은 서버로 전송되지 않고, 브라우저에도 저장되지 않습니다. 페이지를 닫으면 선택한 내용은 사라집니다. 모든 계산과 화면 전환은 이 브라우저 안에서만 이뤄집니다.</p>
+      </div>
+    </details>
+
+    <noscript>
+      <p class="noscript">이 진단기는 브라우저에서 바로 동작하는 도구라 자바스크립트가 필요합니다. 자바스크립트를 켜면 바로 사용할 수 있어요. 상담은 전화 052-294-2121로 주세요.</p>
+    </noscript>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <p>참고용 자가진단입니다. 단원 연결은 교육과정 흐름을 기준으로 정리했고, 교과서마다 단원 이름과 배치는 조금씩 다를 수 있어요.</p>
+      <p>이름·연락처를 받지 않고, 선택한 내용을 서버로 보내거나 저장하지 않습니다.</p>
+      <p>수학을집어삼키다학원 · 울산 북구 명촌11길 15 3층 · 052-294-2121</p>
+      <nav class="pager bottom" aria-label="학원 도구 이동">
+        <a href="../">2027 고입 내신</a>
+        <a href="../grade5/">고교 5등급제</a>
+        <a href="./" aria-current="page">수학 구멍 진단기</a>
+      </nav>
+      <p class="fnote"><button type="button" class="linkbtn" id="reset">선택 초기화</button> 고른 내용은 이 화면에만 있고, 어디에도 저장되지 않습니다.</p>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var DATA = [
+    {
+      id: "g6",
+      name: "초6",
+      next: "예비 중1",
+      basis: "교육과정 기준: 2022 개정 교육과정 · 초등 5~6학년군",
+      note: "초6은 2022 개정 교육과정으로 배우고, 중1도 같은 교육과정으로 이어집니다. 중1 1학기부터 음수 계산과 문자식이 시작되니, 겨울방학에 분수·소수 계산을 손으로 다시 풀어 두면 중1 첫 단원이 한결 수월합니다.",
+      units: [
+        {
+          n: "분수의 나눗셈",
+          before: { n: "분수의 곱셈", g: "초5" },
+          root: { n: "약분과 통분", g: "초5" },
+          q: [
+            { k: "분수의 곱셈 확인", p: "5/6 × 9/10 = ?", a: "3/4", w: "곱하기 전에 6과 9, 5와 10을 약분하면 1/2 × 3/2 = 3/4예요. 약분을 미루면 45/60에서 한 번 더 줄여야 합니다." },
+            { k: "약분과 통분 확인", p: "2/3 + 3/4 = ?", a: "17/12 (1과 5/12)", w: "분모를 12로 통분해 8/12 + 9/12로 계산해요. 분모끼리 더해 5/7로 쓰는 실수가 가장 많습니다." }
+          ]
+        },
+        {
+          n: "비와 비율 (백분율)",
+          before: { n: "분수와 소수의 관계", g: "초4~5" },
+          root: { n: "약분과 통분", g: "초5" },
+          q: [
+            { k: "분수와 소수의 관계 확인", p: "3/8을 소수로 나타내면?", a: "0.375", w: "분수를 소수로 바꿀 때는 분자를 분모로 나눠요. 3 ÷ 8 = 0.375." },
+            { k: "약분과 통분 확인", p: "12/20을 기약분수로 나타내면?", a: "3/5", w: "분자와 분모를 최대공약수 4로 나눠요. 2로 한 번만 나누고 멈추는 실수가 많습니다." }
+          ]
+        },
+        {
+          n: "비례식과 비례배분",
+          before: { n: "비와 비율 (백분율)", g: "초6" },
+          root: { n: "분수의 곱셈", g: "초5" },
+          q: [
+            { k: "비와 비율 확인", p: "어떤 수의 25%가 12일 때, 어떤 수는?", a: "48", w: "25%는 1/4이에요. 12가 전체의 1/4이므로 12 × 4 = 48. 12 × 0.25로 계산하면 3이 나옵니다." },
+            { k: "분수의 곱셈 확인", p: "3/5 × 2/3 = ?", a: "2/5", w: "3과 3, 5와 2를 먼저 약분하면 1/5 × 2/1 = 2/5예요." }
+          ]
+        },
+        {
+          n: "원의 넓이",
+          before: { n: "다각형의 둘레와 넓이", g: "초5" },
+          root: { n: "넓이의 단위와 환산", g: "초3~5" },
+          q: [
+            { k: "다각형의 넓이 확인", p: "밑변이 8cm, 높이가 5cm인 삼각형의 넓이는?", a: "20cm²", w: "삼각형은 같은 밑변·높이의 직사각형 절반이라 ÷2를 해요. 8 × 5 = 40에서 멈추는 실수가 가장 많습니다." },
+            { k: "넓이 단위 확인", p: "1m²는 몇 cm²일까요?", a: "10,000cm²", w: "1m = 100cm이므로 100 × 100 = 10,000. 길이의 환산(100배)을 넓이에 그대로 쓰면 100배 틀립니다." }
+          ]
+        },
+        {
+          n: "직육면체의 부피와 겉넓이",
+          before: { n: "직육면체와 전개도", g: "초5" },
+          root: { n: "다각형의 둘레와 넓이", g: "초5" },
+          q: [
+            { k: "전개도·겉넓이 확인", p: "가로 4cm, 세로 3cm, 높이 2cm인 직육면체의 겉넓이는?", a: "52cm²", w: "서로 다른 세 면 12, 8, 6cm²를 더해 2배 해요. 2 × (12 + 8 + 6) = 52." },
+            { k: "둘레와 넓이 구분", p: "가로 6cm, 세로 4cm인 직사각형의 둘레는?", a: "20cm", w: "(가로 + 세로) × 2예요. 24cm²는 넓이라서 둘레와 헷갈리기 쉽습니다." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "m1",
+      name: "중1",
+      next: "예비 중2",
+      basis: "교육과정 기준: 2022 개정 교육과정 · 중학교",
+      note: "중1에서 처음 만나는 음수 계산과 문자식은 중2 식의 계산, 중3 인수분해까지 그대로 이어집니다. 계산이 느리다면 개념보다 ‘부호 쓰기’를 먼저 잡아 주세요.",
+      units: [
+        {
+          n: "정수와 유리수의 계산",
+          before: { n: "분수·소수의 사칙계산", g: "초5~6" },
+          root: { n: "약분과 통분", g: "초5" },
+          q: [
+            { k: "분수 나눗셈 확인", p: "1/2 ÷ 3/4 = ?", a: "2/3", w: "나누기는 역수(4/3)를 곱해요. 1/2 × 4/3 = 2/3. 분자끼리·분모끼리 나눠 3/8로 쓰는 실수가 많습니다." },
+            { k: "통분 확인", p: "5/6 − 1/4 = ?", a: "7/12", w: "분모를 12로 통분해 10/12 − 3/12 = 7/12. 분모끼리 빼는 실수를 조심하세요." }
+          ]
+        },
+        {
+          n: "일차방정식 (활용)",
+          before: { n: "일차식의 계산 (동류항)", g: "중1" },
+          root: { n: "분배법칙과 음수의 곱셈", g: "중1" },
+          q: [
+            { k: "동류항·괄호 확인", p: "3x − 2 − (x − 5) = ?", a: "2x + 3", w: "괄호 앞의 −는 안쪽 부호를 모두 바꿔요. −2 + 5 = +3. −2 − 5 = −7로 쓰는 실수가 가장 많습니다." },
+            { k: "분배법칙 확인", p: "−2(3x − 4) = ?", a: "−6x + 8", w: "−2 × (−4) = +8이에요. 뒤 항의 부호를 그대로 두는 실수가 많습니다." }
+          ]
+        },
+        {
+          n: "좌표평면과 그래프",
+          before: { n: "순서쌍과 좌표", g: "중1" },
+          root: { n: "비와 비율·비례식", g: "초6" },
+          q: [
+            { k: "사분면 확인", p: "점 P(a, b)가 제4사분면에 있을 때, a와 b의 부호는?", a: "a > 0, b < 0", w: "제4사분면은 오른쪽 아래예요. x는 양수, y는 음수입니다." },
+            { k: "정비례 확인", p: "y가 x에 정비례하고 x = 4일 때 y = 10이에요. x = 10일 때 y는?", a: "25", w: "x가 2.5배가 되면 y도 2.5배예요. 10 × 2.5 = 25." }
+          ]
+        },
+        {
+          n: "소인수분해와 최대공약수",
+          before: { n: "약수와 배수", g: "초5" },
+          root: { n: "거듭제곱의 뜻", g: "중1" },
+          q: [
+            { k: "약수 확인", p: "18의 약수 중 소수인 것을 모두 고르면?", a: "2, 3", w: "1은 소수가 아니고, 9는 3으로 나뉘어 소수가 아니에요. 약수 1, 2, 3, 6, 9, 18 중에서 골라야 합니다." },
+            { k: "거듭제곱 확인", p: "2³의 값은?", a: "8", w: "2를 세 번 곱해요(2 × 2 × 2). 2 × 3 = 6으로 계산하는 실수가 많습니다." }
+          ]
+        },
+        {
+          n: "원과 부채꼴",
+          before: { n: "원주와 원의 넓이", g: "초6" },
+          root: { n: "비와 비율 (백분율)", g: "초6" },
+          q: [
+            { k: "원의 넓이 확인", p: "반지름이 5cm인 원의 넓이를 π를 써서 나타내면?", a: "25π cm²", w: "πr²이므로 π × 5 × 5예요. 반지름에 2를 곱해 10π로 쓰면 그건 원주입니다." },
+            { k: "비율 확인", p: "360°의 25%는 몇 도일까요?", a: "90°", w: "부채꼴은 중심각의 비율만큼 잘라 낸 것이에요. 360 × 0.25 = 90." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "m2",
+      name: "중2",
+      next: "예비 중3",
+      basis: "교육과정 기준: 2022 개정 교육과정 · 중학교",
+      note: "중2에서 새로 배우는 지수법칙과 일차부등식은 중3 인수분해·이차방정식의 바탕입니다. 계산은 되는데 부호에서 자꾸 틀린다면, 중1 정수와 유리수로 한 번 돌아가 보세요.",
+      units: [
+        {
+          n: "일차함수와 그래프",
+          before: { n: "정비례·반비례", g: "중1" },
+          root: { n: "좌표평면과 순서쌍", g: "중1" },
+          q: [
+            { k: "정비례·반비례 확인", p: "y = −3x의 그래프가 지나는 사분면은?", a: "제2, 제4사분면", w: "x가 커지면 y는 작아지는 직선이 원점을 지나요. 부호를 놓치면 제1·3사분면으로 답하기 쉽습니다." },
+            { k: "기울기 확인", p: "두 점 (2, −1), (−3, 4)를 지나는 직선의 기울기는?", a: "−1", w: "(y의 변화량) ÷ (x의 변화량) = (4 − (−1)) ÷ (−3 − 2) = 5 ÷ (−5) = −1. 빼는 순서를 바꾸면 부호가 뒤집힙니다." }
+          ]
+        },
+        {
+          n: "연립일차방정식",
+          before: { n: "일차방정식", g: "중1" },
+          root: { n: "등식의 성질·이항", g: "중1" },
+          q: [
+            { k: "일차방정식 확인", p: "3x − 7 = 5x + 1을 풀면?", a: "x = −4", w: "5x를 왼쪽으로, −7을 오른쪽으로 옮기면 3x − 5x = 1 + 7, −2x = 8." },
+            { k: "이항 확인", p: "x/2 − 1 = 3을 풀면?", a: "x = 8", w: "−1을 옮겨 x/2 = 4, 양변에 2를 곱해 x = 8. 마지막 곱셈을 빠뜨리는 실수가 많습니다." }
+          ]
+        },
+        {
+          n: "일차부등식",
+          before: { n: "일차방정식", g: "중1" },
+          root: { n: "음수와 부등호의 방향", g: "중1~중2" },
+          q: [
+            { k: "일차방정식 확인", p: "5 − 2x = 11을 풀면?", a: "x = −3", w: "−2x = 6까지는 맞게 가고 x = 3으로 답하는 실수가 많아요. 양변을 −2로 나누면 −3입니다." },
+            { k: "부등호 방향 확인", p: "−2x > 6의 해는?", a: "x < −3", w: "음수로 나누면 부등호 방향이 뒤집혀요. x > −3으로 쓰는 것이 가장 흔한 실수입니다." }
+          ]
+        },
+        {
+          n: "식의 계산 (지수법칙·다항식)",
+          before: { n: "일차식의 계산·분배법칙", g: "중1" },
+          root: { n: "음수의 곱셈·거듭제곱", g: "중1" },
+          q: [
+            { k: "분배법칙 확인", p: "−3(2x − 4) = ?", a: "−6x + 12", w: "−3 × (−4) = +12예요. 상수항의 부호를 놓치면 −6x − 12가 됩니다." },
+            { k: "거듭제곱의 부호", p: "(−2)⁴과 −2⁴의 값의 차이는?", a: "32", w: "(−2)⁴은 −2를 네 번 곱해 16, −2⁴은 2⁴에 −를 붙인 −16이에요. 차이는 16 − (−16) = 32." }
+          ]
+        },
+        {
+          n: "도형의 닮음",
+          before: { n: "평행선의 성질 (동위각·엇각)", g: "중1" },
+          root: { n: "삼각형의 합동 조건", g: "중1" },
+          q: [
+            { k: "삼각형의 성질 확인", p: "이등변삼각형의 꼭지각이 40°일 때 밑각은?", a: "70°", w: "두 밑각의 크기가 같고 세 각의 합이 180°예요. (180 − 40) ÷ 2 = 70." },
+            { k: "합동 조건 확인", p: "다음 중 삼각형의 합동 조건이 아닌 것은? SSS / SAS / ASA / SSA", a: "SSA", w: "SSA는 두 변과 그 끼인각이 아니어서 삼각형이 하나로 정해지지 않아요. 닮음 판별에서도 헷갈리기 쉬운 부분입니다." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "m3",
+      name: "중3",
+      next: "예비 고1",
+      basis: "교육과정 기준: 중3까지 이전(2015 개정) · 고1부터 2022 개정",
+      note: "지금 중3은 중학교까지 이전 교육과정으로 배웠고, 고1부터 2022 개정 공통수학1을 배워요. 2022 개정에서는 이차함수의 최대·최소처럼 예전에 고1에서 다루던 내용이 중3으로 내려온 부분이 있어, 고1 진학 전에 한 번 확인해 두면 좋습니다.",
+      units: [
+        {
+          n: "인수분해",
+          before: { n: "곱셈공식", g: "중3" },
+          root: { n: "다항식의 곱셈 (분배법칙)", g: "중2" },
+          q: [
+            { k: "곱셈공식 확인", p: "(x + 3)(x + 2)를 전개하면?", a: "x² + 5x + 6", w: "x² + (3 + 2)x + 3 × 2예요. 가운데 항을 3 × 2 = 6으로 쓰는 실수가 많습니다." },
+            { k: "분배법칙 확인", p: "2x(x − 3) = ?", a: "2x² − 6x", w: "2x를 두 항에 각각 곱해요. 뒤 항의 부호를 놓치면 2x² + 6x가 됩니다." }
+          ]
+        },
+        {
+          n: "이차방정식",
+          before: { n: "인수분해", g: "중3" },
+          root: { n: "일차방정식의 이항", g: "중1" },
+          q: [
+            { k: "인수분해 확인", p: "x² − 9를 인수분해하면?", a: "(x + 3)(x − 3)", w: "제곱의 차는 합과 차의 곱이에요. (x − 3)²으로 쓰는 실수가 많습니다." },
+            { k: "이항 확인", p: "2(x − 1) = 3x + 4를 풀면?", a: "x = −6", w: "2x − 2 = 3x + 4에서 2x를 오른쪽으로 옮기면 −2 = x + 4, x = −6. 부호를 바꾸지 않고 옮기는 실수가 많습니다." }
+          ]
+        },
+        {
+          n: "이차함수와 그래프",
+          before: { n: "완전제곱식 만들기", g: "중3" },
+          root: { n: "일차함수와 그래프", g: "중2" },
+          q: [
+            { k: "완전제곱식 확인", p: "x² + 6x + 9 = ?", a: "(x + 3)²", w: "6의 절반이 3이고 3² = 9예요. (x + 9)²로 쓰지 않도록 주의하세요." },
+            { k: "절편 확인", p: "y = −2x + 5의 x절편은?", a: "5/2", w: "x절편은 y = 0일 때의 x예요. 5는 y절편이라서 헷갈리기 쉽습니다." }
+          ]
+        },
+        {
+          n: "제곱근과 실수",
+          before: { n: "소인수분해·거듭제곱", g: "중1" },
+          root: { n: "유리수와 순환소수", g: "중2" },
+          q: [
+            { k: "소인수분해 확인", p: "180을 소인수분해하면?", a: "2² × 3² × 5", w: "180 = 4 × 45 = 4 × 9 × 5예요. 소인수분해가 되면 √180 = 6√5처럼 근호를 정리하는 것도 쉬워집니다." },
+            { k: "유리수·무리수 구분", p: "다음 중 무리수는? 0.1010010001… / 22/7 / √4 / −3", a: "0.1010010001…", w: "22/7은 분수라 유리수, √4 = 2라 유리수예요. 순환하지 않는 무한소수만 무리수입니다." }
+          ]
+        },
+        {
+          n: "삼각비",
+          before: { n: "피타고라스 정리", g: "중3" },
+          root: { n: "도형의 닮음", g: "중2" },
+          q: [
+            { k: "피타고라스 정리 확인", p: "직각을 낀 두 변이 6cm, 8cm인 직각삼각형의 빗변은?", a: "10cm", w: "6² + 8² = 36 + 64 = 100, 빗변은 10cm. 6 + 8 = 14로 더하는 실수가 많습니다." },
+            { k: "닮음비와 넓이비", p: "닮음비가 2 : 3인 두 삼각형의 넓이의 비는?", a: "4 : 9", w: "넓이의 비는 닮음비의 제곱이에요. 2 : 3을 그대로 쓰는 실수가 가장 많습니다." }
+          ]
+        }
+      ]
+    }
+  ];
+
+  var RV_HOW = [
+    "교과서 예제로 개념부터 다시",
+    "기본 문제로 손을 다시 풀기",
+    "기본 문제 → 응용 문제 순서로"
+  ];
+
+  var state = { gradeId: null, unitIndex: null };
+
+  var gWrap = document.getElementById("gpick");
+  var uWrap = document.getElementById("upick");
+  var pickEmpty = document.getElementById("pick-empty");
+  var resultSec = document.getElementById("result-sec");
+  var curBasis = document.getElementById("cur-basis");
+  var rGrade = document.getElementById("r-grade");
+  var rNext = document.getElementById("r-next");
+  var hResult = document.getElementById("h-result");
+  var rSub = document.getElementById("r-sub");
+  var rChain = document.getElementById("r-chain");
+  var rChecks = document.getElementById("r-checks");
+  var rRv = document.getElementById("r-rv");
+  var rNote = document.getElementById("r-note");
+
+  function findGrade(id) {
+    for (var i = 0; i < DATA.length; i++) {
+      if (DATA[i].id === id) return DATA[i];
+    }
+    return null;
+  }
+
+  /* 끝의 한글 글자를 찾아 받침을 본다. 괄호로 끝나는 단원명도 조사가 맞게 붙도록. */
+  function lastHangul(word) {
+    for (var i = word.length - 1; i >= 0; i--) {
+      var c = word.charCodeAt(i);
+      if (c >= 0xac00 && c <= 0xd7a3) return c;
+    }
+    return -1;
+  }
+
+  /* 받침에 따라 조사를 고른다: 분수의 나눗셈 → 이 / 원의 넓이 → 가 */
+  function josa(word, withBatchim, withoutBatchim) {
+    var c = lastHangul(word);
+    if (c < 0) return withoutBatchim;
+    return (c - 0xac00) % 28 === 0 ? withoutBatchim : withBatchim;
+  }
+
+  /* ‘으로/로’는 ㄹ 받침이면 ‘로’ (비율로, 부채꼴로) */
+  function ro(word) {
+    var c = lastHangul(word);
+    if (c < 0) return "로";
+    var jong = (c - 0xac00) % 28;
+    return (jong === 0 || jong === 8) ? "로" : "으로";
+  }
+
+  function setPressed(container, index) {
+    var btns = container.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", i === index ? "true" : "false");
+    }
+  }
+
+  function renderGrades() {
+    DATA.forEach(function (g, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "gbtn";
+      b.setAttribute("aria-pressed", "false");
+      b.innerHTML = "<strong>" + g.name + "</strong><small>" + g.next + "</small>";
+      b.addEventListener("click", function () { selectGrade(i); });
+      gWrap.appendChild(b);
+    });
+  }
+
+  function selectGrade(index) {
+    var g = DATA[index];
+    state.gradeId = g.id;
+    state.unitIndex = null;
+    setPressed(gWrap, index);
+
+    curBasis.textContent = g.basis;
+    curBasis.hidden = false;
+
+    renderUnits(g);
+    resultSec.hidden = true;
+  }
+
+  function renderUnits(g) {
+    uWrap.innerHTML = "";
+    pickEmpty.hidden = true;
+
+    g.units.forEach(function (u, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "ubtn";
+      b.setAttribute("aria-pressed", "false");
+      b.textContent = u.n;
+      b.addEventListener("click", function () { selectUnit(g, i, b); });
+      uWrap.appendChild(b);
+    });
+  }
+
+  function selectUnit(g, index, btn) {
+    state.unitIndex = index;
+    setPressed(uWrap, index);
+    renderResult(g, index);
+    resultSec.hidden = false;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      resultSec.scrollIntoView();
+    } else {
+      resultSec.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function renderResult(g, index) {
+    var u = g.units[index];
+
+    rGrade.textContent = g.name;
+    rNext.textContent = g.next;
+    hResult.innerHTML = u.n + josa(u.n, "이", "가") + " 막힌다면,<br>아래 단원이 비어 있을 수 있어요";
+    rSub.textContent = "먼저 " + u.root.n + josa(u.root.n, "을", "를") + " 확인하고, 그다음 " + u.before.n + josa(u.before.n, "을", "를") + " 거쳐 " + u.n + ro(u.n) + " 올라와 보세요.";
+
+    /* 단원 연결 */
+    rChain.innerHTML = "";
+    var now = document.createElement("li");
+    now.className = "chnow";
+    now.innerHTML =
+      '<span class="no" aria-hidden="true">!</span>' +
+      '<span class="nm">' + u.n + '<small>지금 막히는 단원</small></span>' +
+      '<span class="gr">' + g.name + "</span>";
+    rChain.appendChild(now);
+
+    var rows = [
+      { no: "1", name: u.before.n, grade: u.before.g, label: "먼저 확인할 곳" },
+      { no: "2", name: u.root.n, grade: u.root.g, label: "그 아래 뿌리" }
+    ];
+    rows.forEach(function (row) {
+      var li = document.createElement("li");
+      li.className = "chrow";
+      li.innerHTML =
+        '<span class="no" aria-hidden="true">' + row.no + "</span>" +
+        '<span class="nm">' + row.name + "<small>" + row.label + "</small></span>" +
+        '<span class="gr">' + row.grade + "</span>";
+      rChain.appendChild(li);
+    });
+
+    /* 30초 자가 체크 */
+    rChecks.innerHTML = "";
+    u.q.forEach(function (item, qi) {
+      var box = document.createElement("div");
+      box.className = "chk";
+
+      var k = document.createElement("p");
+      k.className = "k";
+      k.textContent = item.k;
+      box.appendChild(k);
+
+      var q = document.createElement("p");
+      q.className = "q";
+      q.textContent = item.p;
+      box.appendChild(q);
+
+      var ansId = "ans-" + g.id + "-" + index + "-" + qi;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ansbtn";
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-controls", ansId);
+      btn.textContent = "정답 보기";
+      box.appendChild(btn);
+
+      var ans = document.createElement("p");
+      ans.className = "ans";
+      ans.id = ansId;
+      ans.hidden = true;
+      ans.innerHTML = "<b>정답: " + item.a + "</b><span>" + item.w + "</span>";
+      box.appendChild(ans);
+
+      btn.addEventListener("click", function () {
+        var open = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", open ? "false" : "true");
+        btn.textContent = open ? "정답 보기" : "정답 숨기기";
+        ans.hidden = open;
+      });
+
+      rChecks.appendChild(box);
+    });
+
+    /* 복습 순서 */
+    rRv.innerHTML = "";
+    var order = [u.root.n, u.before.n, u.n];
+    order.forEach(function (name, ri) {
+      var li = document.createElement("li");
+      li.innerHTML = "<span><b>" + name + "</b><em>" + RV_HOW[ri] + "</em></span>";
+      rRv.appendChild(li);
+    });
+
+    /* 학년별 교육과정 메모 */
+    if (g.note) {
+      rNote.textContent = g.note;
+      rNote.hidden = false;
+    } else {
+      rNote.hidden = true;
+    }
+  }
+
+  function reset() {
+    state.gradeId = null;
+    state.unitIndex = null;
+    setPressed(gWrap, -1);
+    uWrap.innerHTML = "";
+    pickEmpty.hidden = false;
+    pickEmpty.textContent = "1번에서 학년을 고르면 그 학년 단원이 나옵니다.";
+    curBasis.hidden = true;
+    resultSec.hidden = true;
+  }
+
+  renderGrades();
+  document.getElementById("reset").addEventListener("click", reset);
+
+  /* 확인용 (배포 화면에는 영향 없음) */
+  window.GapDiagnosis = {
+    data: DATA,
+    state: state,
+    josa: josa
+  };
+})();
+</script>
+</body>
+</html>
