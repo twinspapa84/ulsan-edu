@@ -434,6 +434,8 @@
   .cmp tr.now td:last-child{border-radius:0 6px 6px 0;}
   .cmp .g{display:inline-flex;width:20px;height:20px;border-radius:5px;align-items:center;justify-content:center;background:var(--navy);color:#fff;font-weight:700;font-size:11px;margin-right:5px;vertical-align:-4px;}
   .cmp .num{text-align:right;white-space:nowrap;}
+  .cmp th:last-child,.cmp td:last-child{padding-left:10px;}
+  .cmp thead th{white-space:nowrap;}
   .cmp.compact th,.cmp.compact td{padding:6px 5px;font-size:12px;}
   .cmp-title{font-size:12.5px;font-weight:700;margin:0 0 4px;}
   .cmp-sub{font-size:11px;color:var(--muted);margin:0 0 8px;}
@@ -860,7 +862,7 @@
     var segs = $("track9").getElementsByTagName("i");
     for (i = 0; i < segs.length; i++) {
       var sb = B9[i];
-      var hit = Math.min(hi, sb[2]) - Math.max(lo, sb[1]) > 0.01;
+      var hit = Math.min(band[2], sb[2]) - Math.max(band[1], sb[1]) > 0.01;
       segs[i].className = hit ? "m9 on" : "m9";
     }
 
