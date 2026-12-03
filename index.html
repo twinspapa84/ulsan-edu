@@ -330,6 +330,10 @@
   }
   .linkbtn:active{background:#f1efe9;}
 
+  .pager{display:flex;gap:8px;margin:14px 0 0;}
+  .pager a{flex:1 1 0;text-align:center;text-decoration:none;font-size:12.5px;line-height:1.3;padding:9px 8px;border:1px solid var(--line-2);border-radius:999px;background:#fff;color:var(--ink-2);display:flex;align-items:center;justify-content:center;min-height:40px;}
+  .pager a[aria-current="page"]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600;}
+  .pager.bottom{margin:22px 0 0;}
   @media (min-width:600px){
     h1{font-size:32px;}
     .hero-score strong{font-size:52px;}
@@ -358,6 +362,11 @@
     <h1>2027 울산 고입<br>내신 계산기</h1>
     <p class="lede">후기 일반고 200점 만점 · 5개 학기 교과 + 비교과</p>
     <p class="basis">2027학년도 울산광역시 후기 일반고등학교 입학전형 요강 산출식 기준</p>
+
+    <nav class="pager" aria-label="계산기 이동">
+      <a href="./" aria-current="page">2027 울산 고입 내신 계산기</a>
+      <a href="grade5/">고교 5등급제 변환기</a>
+    </nav>
 
     <div class="hero" id="hero">
       <div class="hero-top">
@@ -564,6 +573,10 @@
     <div class="wrap">
       <p>2027학년도 울산광역시 후기 일반고등학교 입학전형 요강의 산출식으로 계산합니다.</p>
       <p>수학을집어삼키다학원 · 울산 북구 명촌11길 15 3층 · 052-294-2121</p>
+      <nav class="pager bottom" aria-label="다른 계산기">
+        <a href="./">2027 울산 고입 내신 계산기</a>
+        <a href="grade5/">고교 5등급제 변환기</a>
+      </nav>
       <p class="fnote"><button type="button" class="linkbtn" id="reset-all">입력한 내용 지우기</button> 입력값은 이 브라우저(기기)에만 저장됩니다. 저장이 안 되면 시크릿 모드를 끄고 다시 입력하세요.</p>
     </div>
   </footer>
