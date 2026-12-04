@@ -18,7 +18,7 @@
    LAYOUT: 한 칸 세로 흐름(학년·진로 → 로드맵 → 걱정 체크 → 카드), 엄지 터치 */
 :root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0d1730);--card:light-dark(#fff,#16264e);--ink:light-dark(#18213a,#eef2fb);--sub:light-dark(#5d6680,#a9b4cf);--line:light-dark(#dfe3ec,#2b3c66);--navy:#16264e;--gold:#ffc440;--coral:#ec644c;--teal:#24a8b8;--gray:light-dark(#e9ecf3,#24355d)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
 nav.tabs{display:flex;gap:6px;overflow-x:auto;background:#0f1b3a;padding:8px max(4vw,12px);scrollbar-width:none}
 nav.tabs a{flex:none;color:#c9d3ea;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap}
 nav.tabs a[aria-current]{background:var(--gold);color:#16264e;font-weight:700}
@@ -92,6 +92,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .cta{display:block;text-align:center;margin-top:18px;background:var(--navy);color:#fff;text-decoration:none;border-radius:16px;padding:16px;font-weight:900;font-size:18px}
 :root .cta{border:2px solid color-mix(in srgb,var(--gold) 60%,transparent)}
 .cta small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.nw{white-space:nowrap}
 .cta-sub{margin:10px 0 0;text-align:center;font-size:14px;color:var(--sub)}
 .cta-sub a{color:var(--navy);font-weight:700;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--navy) 35%,transparent);padding-bottom:1px}
 .lead{font-size:16px;margin:6px 0 0}
@@ -297,7 +298,7 @@ function renderFinal(){
       <div class="foot"><span>2028학년도 발표 기준 참고 · 학교·대학마다 다름</span><b>수학을집어삼키다학원</b></div>
     </div>
     <p class="lead">미적분Ⅱ·기하는 수능엔 없지만, 내신과 학생부엔 그대로 남아요. 고2에 과목을 고를 때 흔들리지 않으려면, 지금 수학 기초가 어디까지인지부터 확인해 보세요.</p>
-    <a class="cta" href="${PLACE}" target="_blank" rel="noopener">1:1 무료 진단 상담 신청<small>수학을집어삼키다학원 · 울산 북구 명촌동 · 052-294-2121</small></a>
+    <a class="cta" href="${PLACE}" target="_blank" rel="noopener">1:1 무료 진단 상담 신청<small>수학을집어삼키다학원 · 울산 북구 명촌동 · <span class="nw">052-294-2121</span></small></a>
     <p class="cta-sub"><a href="tel:0522942121">전화 052-294-2121</a> · <a href="${BOOK}" target="_blank" rel="noopener">플레이스에서 상담·예약</a></p>`;
   $('final').hidden = false;
 }
