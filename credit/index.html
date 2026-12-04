@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>고교학점제 3초 내비게이션 | 수학을집어삼키다학원</title>
+<meta name="description" content="학년과 진로를 고르면 고1~고3 수학·과학 과목 길과 2028학년도 권장과목, 소수 과목 내신 걱정, 울산 공동교육과정·울산온라인학교로 들을 수 있는 과목까지 한 화면에 정리합니다.">
+<meta name="theme-color" content="#16264e">
+<meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분한 학원 상담 선생님, 겁주지 않고 순서와 근거를 알려 줌
+   IDEA: 고1→고3 세로 길 위에 과목 칩을 놓는 '과목 내비'
+   PICTURE: 결과의 세로 로드맵과 캡처용 요약 카드
+   COLOUR and TYPE: 학원 네이비 #16264e + 골드 #ffc440 + 코랄 #ec644c, Noto Sans KR
+   LAYOUT: 한 칸 세로 흐름(학년·진로 → 로드맵 → 걱정 체크 → 카드), 엄지 터치 */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0d1730);--card:light-dark(#fff,#16264e);--ink:light-dark(#18213a,#eef2fb);--sub:light-dark(#5d6680,#a9b4cf);--line:light-dark(#dfe3ec,#2b3c66);--navy:#16264e;--gold:#ffc440;--coral:#ec644c;--teal:#24a8b8;--gray:light-dark(#e9ecf3,#24355d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;background:#0f1b3a;padding:8px max(4vw,12px);scrollbar-width:none}
+nav.tabs a{flex:none;color:#c9d3ea;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+nav.tabs a[aria-current]{background:var(--gold);color:#16264e;font-weight:700}
+header{background:var(--navy);color:#fff;padding:24px max(5vw,18px) 28px}
+header h1{margin:0;font-size:clamp(28px,6vw,42px);line-height:1.15;font-weight:900;text-wrap:balance}
+header h1 span{color:var(--gold)}
+header p{margin:10px 0 0;color:#c9d3ea;font-size:16px;max-width:36em}
+main{max-width:760px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+.step{margin-bottom:26px}
+.step h2{font-size:20px;margin:0 0 4px;display:flex;gap:10px;align-items:center}
+.step h2 b{background:var(--teal);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:15px;flex:none}
+.hint{color:var(--sub);font-size:14px;margin:0 0 12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.grid3.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{min-height:64px;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px 8px;text-align:center}
+.chip strong{display:block;font-size:19px;line-height:1.3}.chip small{color:var(--sub);font-size:12.5px}
+.chip[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
+.chip[aria-pressed=true] small{color:var(--gold)}
+:root .chip[aria-pressed=true]{outline:0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{font-size:13px;color:var(--sub);margin-top:8px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px clamp(16px,4vw,26px);margin-bottom:22px}
+.box[hidden],section[hidden]{display:none}
+.box h2{font-size:clamp(21px,4.5vw,26px);line-height:1.3;margin:0 0 4px;font-weight:900;text-wrap:balance}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--sub);margin:8px 0 4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.road{position:relative;padding-left:40px;margin-top:14px}
+.road::before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:4px;background:var(--line);border-radius:2px}
+.yr{position:relative;margin-bottom:16px}
+.yr::before{content:attr(data-y);position:absolute;left:-40px;top:0;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:13px}
+.yr h3{margin:0 0 6px;font-size:16px;line-height:34px}
+.yr h3 small{color:var(--sub);font-weight:400;font-size:13px}
+.subs{display:flex;flex-wrap:wrap;gap:8px}
+.sj{border:0;border-radius:999px;padding:7px 14px;font-size:15px;font-weight:700;min-height:40px}
+.sj.c{background:var(--gray);color:var(--ink)}
+.sj.n{background:var(--navy);color:#fff}
+:root .sj.n{box-shadow:inset 0 0 0 2px color-mix(in srgb,#fff 18%,transparent)}
+.sj.g{background:var(--gold);color:#16264e}
+.sj.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);font-weight:400}
+.sj .tg{display:inline-block;font-size:11px;font-weight:700;line-height:1.4;border-radius:6px;padding:0 5px;margin-left:5px;vertical-align:2px;background:rgba(22,38,78,.1);color:#16264e}
+.sj.n .tg{background:rgba(255,255,255,.18);color:#fff}
+.info{margin-top:10px;background:var(--bg);border-radius:14px;padding:10px 14px;font-size:14.5px}
+.info[hidden]{display:none}
+.evid{background:color-mix(in srgb,var(--gold) 18%,var(--card));border-radius:14px;padding:12px 14px;font-size:14px;margin-top:12px}
+.qrow{border-top:1px solid var(--line);padding:14px 0}
+.qrow:first-of-type{border-top:0}
+.qrow > b{font-size:17px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.seg button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 11px;font-size:14px;min-height:40px}
+.seg button[aria-pressed=true]{border-color:var(--coral);background:var(--coral);color:#fff;font-weight:700}
+.ans{margin-top:8px;font-size:14.5px;border-left:4px solid var(--coral);padding:4px 0 4px 12px}
+.ans[hidden]{display:none}
+.det{margin-top:10px}
+.det summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--navy);padding:6px 0}
+.det .dbody{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.65}
+.det h5{margin:12px 0 2px;font-size:13.5px;color:var(--ink)}
+.det h5:first-child{margin-top:0}
+.det p{margin:0 0 6px}
+.det ul{margin:2px 0 6px;padding-left:18px}
+.det li{margin:2px 0}
+.src{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:13px}
+.card{border-radius:20px;background:var(--navy);color:#fff;padding:22px 20px;aspect-ratio:4/5;display:flex;flex-direction:column;gap:10px;max-width:440px;margin:0 auto}
+.card .k{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.02em}
+.card h4{margin:0;font-size:24px;line-height:1.25;font-weight:900}
+.card .row{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.5}
+.card .row em{flex:none;font-style:normal;background:var(--gold);color:#16264e;border-radius:8px;padding:1px 8px;font-weight:900;font-size:12.5px;margin-top:2px}
+.card ul{margin:0;padding-left:18px;font-size:13px;color:#dbe3f5;line-height:1.5}
+.card .foot{margin-top:auto;font-size:11.5px;color:#a9b4cf;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card .foot b{color:#fff;font-size:14px}
+.cta{display:block;text-align:center;margin-top:18px;background:var(--navy);color:#fff;text-decoration:none;border-radius:16px;padding:16px;font-weight:900;font-size:18px}
+:root .cta{border:2px solid color-mix(in srgb,var(--gold) 60%,transparent)}
+.cta small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.cta-sub{margin:10px 0 0;text-align:center;font-size:14px;color:var(--sub)}
+.cta-sub a{color:var(--navy);font-weight:700;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--navy) 35%,transparent);padding-bottom:1px}
+.lead{font-size:16px;margin:6px 0 0}
+footer{max-width:760px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--sub);font-size:13px}
+footer p{margin:0 0 6px}
+@media(prefers-reduced-motion:no-preference){.box:not([hidden]){animation:up .35s ease-out}@keyframes up{from{opacity:0;transform:translateY(10px)}}}
+</style></head><body>
+<nav class="tabs" aria-label="울산 교육 도구">
+  <a href="../">내신 계산기</a><a href="../grade5/">5↔9등급 변환</a><a href="../gap/">수학 구멍 진단기</a><a href="./" aria-current="page">학점제 내비</a>
+</nav>
+<header><h1>고교학점제 <span>3초 내비게이션</span></h1>
+<p>학년과 진로를 고르면 고1~고3 수학·과학 과목 길이 나와요. 소수 과목 내신 걱정과 우리 학교에 과목이 없을 때의 방법까지 함께 알려 드려요.</p></header>
+<main>
+<section class="step"><h2><b>1</b>지금 학년은?</h2><p class="hint">2026년 12월 기준이에요.</p><div class="grid3" id="grades"></div><p class="note" id="gnote"></p></section>
+<section class="step" id="s2" hidden><h2><b>2</b>생각 중인 진로는?</h2><p class="hint">정해지지 않았으면 '아직 미정'을 골라 주세요.</p><div class="grid3 tracks" id="tracks"></div></section>
+<section class="box" id="road" hidden aria-live="polite"></section>
+<section class="box" id="worry" hidden></section>
+<section class="box" id="final" hidden></section>
+</main>
+<footer>
+<p>참고용 안내예요. 과목 배치(고2·고3)는 학교마다 다를 수 있어요. 권장과목은 대학이 2028학년도 입시용으로 발표한 내용을 기준으로 정리했고, 대학·학과마다 다르며 해마다 바뀔 수 있어요. 지원 전에는 꼭 각 대학 입학처 자료를 확인해 주세요. 입력한 내용은 저장하지 않아요.</p>
+<p>울산 공동교육과정·울산온라인학교 개설 현황은 2026년 12월 4일 확인한 공지 기준이에요. 학기마다 바뀌니 신청 전에 다시 확인하세요.</p>
+<p>수학을집어삼키다학원 · 울산 북구 명촌11길 15, 3층 (명촌초 후문 옆) · 052-294-2121</p>
+</footer>
+<script>
+{
+const PLACE = 'https://map.naver.com/p/entry/place/1399272396';
+const BOOK = 'https://m.place.naver.com/place/1399272396/home';
+const BANAMU = 'https://use.go.kr/uscredit';
+const ONLINE = 'https://www.usonline.kr';
+const GRADES = [
+  {id:'m2', label:'중2', sub:'2028년 고1', exam:2031},
+  {id:'m3', label:'중3', sub:'2027년 고1', exam:2030},
+  {id:'h1', label:'고1', sub:'지금 고1', exam:2029}
+];
+const SUBJ = {
+  '공통수학1':'공통 과목 · 고1 모두 배움 · 성취도(A~E)와 5등급 함께 기록',
+  '공통수학2':'공통 과목 · 고1 모두 배움 · 성취도(A~E)와 5등급 함께 기록',
+  '통합과학1':'공통 과목 · 수능 과학탐구는 통합과학에서 출제',
+  '통합과학2':'공통 과목 · 수능 과학탐구는 통합과학에서 출제',
+  '대수':'일반선택 · 수능 수학 출제 과목 · 지수·로그, 삼각함수, 수열',
+  '미적분Ⅰ':'일반선택 · 수능 수학 출제 과목',
+  '확률과 통계':'일반선택 · 수능 수학 출제 과목',
+  '미적분Ⅱ':'진로선택 · 수능에는 안 나와요 · 내신(5등급)과 이수 기록으로 드러남',
+  '기하':'진로선택 · 수능에는 안 나와요 · 내신(5등급)과 이수 기록으로 드러남',
+  '경제 수학':'진로선택 · 수능에는 안 나와요 · 배나무 공동교육과정에 강좌가 열려요',
+  '인공지능 수학':'진로선택 · 수능에는 안 나와요 · 경희대 컴퓨터공학과·인공지능학과 권장과목',
+  '실용 통계':'수학 융합선택 · 수능에는 안 나와요 · 5등급은 산출되는 과목',
+  '물리학':'과학 일반선택','화학':'과학 일반선택','생명과학':'과학 일반선택','지구과학':'과학 일반선택',
+  '역학과 에너지':'과학 진로선택 (물리 계열)','전자기와 양자':'과학 진로선택 (물리 계열)',
+  '물질과 에너지':'과학 진로선택 (화학 계열)','화학 반응의 세계':'과학 진로선택 (화학 계열)',
+  '세포와 물질대사':'과학 진로선택 (생명 계열)','생물의 유전':'과학 진로선택 (생명 계열)'
+};
+// g = 진로 권장(금색), o = 관심 있으면(테두리), n = 수능 출제(남색)
+const TRACKS = [
+  {id:'med', label:'의약학', sub:'의대·약대·간호',
+   y2:{n:['대수','미적분Ⅰ','확률과 통계'], g:['화학','생명과학']},
+   y3:{g:['미적분Ⅱ','기하','세포와 물질대사','생물의 유전','화학 반응의 세계'], o:[]},
+   evid:'서울대 2028학년도 의예과 안내: 수학은 기하·미적분Ⅱ, 과학은 생명과학과 세포와 물질대사·생물의 유전을 포함해 3과목 이상 이수를 권장해요. 약대는 화학 또는 생명과학을 보고, 간호대·치의학과는 기하 또는 미적분Ⅱ 중 1과목만 권장해요. 다른 대학은 학과별로 다를 수 있어요.'},
+  {id:'ai', label:'컴퓨터·AI', sub:'컴공·소프트웨어',
+   y2:{n:['대수','미적분Ⅰ','확률과 통계'], g:['물리학']},
+   y3:{g:['미적분Ⅱ','기하','역학과 에너지','전자기와 양자','물질과 에너지','인공지능 수학'], o:[]},
+   evid:'서울대·연세대 자연계는 기하·미적분Ⅱ와 과학 진로선택 3과목 이상을 권장해요. 서울대 컴퓨터공학부는 일반선택 물리학을 먼저 듣기를 권하고, 경희대 컴퓨터공학과·인공지능학과는 인공지능 수학을 권장과목으로 발표했어요. 과학 과목은 대학·학과마다 달라요.'},
+  {id:'semi', label:'반도체·기계', sub:'전자·기계·신소재',
+   y2:{n:['대수','미적분Ⅰ','확률과 통계'], g:['물리학','화학']},
+   y3:{g:['미적분Ⅱ','기하','역학과 에너지','전자기와 양자','물질과 에너지'], o:['화학 반응의 세계']},
+   evid:'서울대·연세대 자연계는 기하·미적분Ⅱ와 과학 진로선택 3과목 이상을 권장해요. 경희대 기계공학부는 물질과 에너지·화학 반응의 세계를 권장과목으로 발표했어요. 미적분Ⅱ·기하를 지정한 대학도 있어요.'},
+  {id:'biz', label:'경영·경제', sub:'경영·경제·통계',
+   y2:{n:['대수','미적분Ⅰ'], g:['확률과 통계']}, y3:{g:[], o:['경제 수학','미적분Ⅱ']},
+   evid:'경영·경제 계열은 확률과 통계나 미적분 계열을 권장하는 대학이 있어요(건국·국민·숭실·아주·가톨릭·숙명은 확률과 통계, 부산대는 확률과 통계·미적분Ⅰ·미적분Ⅱ 중 1과목). 서울대 경영대는 수학·과학 지정 대신 제2외국어/한문 1과목 이상을 권장해요.'},
+  {id:'hum', label:'인문·사회', sub:'인문·사회·교육',
+   y2:{n:['대수','미적분Ⅰ'], g:['확률과 통계']}, y3:{g:[], o:['실용 통계']},
+   evid:'인문·사회 계열은 수학·과학 과목을 따로 지정하지 않는 곳이 많아요. 서울대 인문대·사회대·경영대는 2028학년도에 제2외국어/한문 1과목 이상을 권장해요(수학·과학 지정 없음). 수능 수학 3과목을 탄탄히 하는 것이 먼저예요.'},
+  {id:'none', label:'아직 미정', sub:'길 넓게 두기',
+   y2:{n:['대수','미적분Ⅰ','확률과 통계'], g:[], o:['물리학','화학','생명과학']},
+   y3:{g:[], o:['미적분Ⅱ','기하']},
+   evid:'진로가 미정이면 수능 출제 과목(대수·미적분Ⅰ·확률과 통계)을 먼저 탄탄히 하세요. 자연계로 가면 기하·미적분Ⅱ와 과학 진로선택 3과목 이상이 기준이 되니, 고2에 일반선택 과학(물리학·화학·생명과학·지구과학 중) 하나를 들어 두면 고3 선택이 쉬워져요.'}
+];
+const OPTS = [
+  ['none','개설 안 됨'],['s4','4명 이하'],['s14','5~14명'],['s15','15명 이상'],['dk','모름']
+];
+const MSG = {
+  none:'울산은 학교에 없는 과목을 <b>배나무 공동교육과정</b>(울산고교학점제지원센터)과 <b>울산온라인학교</b> 두 곳에서 들을 수 있어요. 2027학년도 1학기 배나무 수강신청은 3월 둘째 주 예정이고, 두 곳을 합쳐 학기당 2과목까지만 신청할 수 있어요. 먼저 담임이나 교육과정 담당 선생님께 "우리 학교 3개년 편제표에 이 과목이 들어 있는지" 확인하세요. 편제에 들어 있으면 공동교육과정으로는 들을 수 없어요.',
+  s4:'5등급제에서 수강자가 4명 이하면 1등급이 나오지 않아요. 다만 성적표에는 수강자 수와 성취도(A~E)가 함께 적혀요. 성취도 A와 수업 활동 기록을 목표로 잡고, 함께 들을 친구가 있는지도 알아보세요.',
+  s14:'5~14명이면 1등급은 1명이에요. 인원이 적은 만큼 성취도(A~E)와 수강자 수가 함께 읽히니, 등급만큼 성취도 A를 챙기는 게 중요해요.',
+  s15:'15~24명이면 1등급 2명, 25~34명이면 3명이에요. 인원이 늘수록 일반 과목과 비슷해져요.',
+  dk:'수강 신청 전에 학교 선택과목 안내 자료에서 작년 수강 인원을 확인해 보세요. 학교마다 해마다 달라요.'
+};
+const SHORT = {none:'미개설 → 배나무·울산온라인학교 확인', s4:'4명 이하 → 1등급 0명 구간', s14:'5~14명 → 1등급 1명', s15:'15명 이상', dk:'인원 확인 필요'};
+// 개설 안 됨일 때 과목별 울산 안내 (2026-12-04 확인)
+const ULSAN_SUBJ = {
+  '기하':'울산에서는 기하를 들을 길이 있어요. 울산온라인학교에 기하 강좌가 열렸고(2026학년도 3강좌), 2027학년도 1학기 배나무 공동교육과정에도 신선여고 기하 강좌가 예정돼 있어요(3학년 대상, 대면). 학교 편제에 없으면 3월 둘째 주 수강신청을 노려 보세요.',
+  '미적분Ⅱ':'미적분Ⅱ는 최근 울산 개설 목록(2027학년도 배나무 예정 과목, 2026학년도 울산온라인학교)에 없었어요. 학교에 수요조사를 요청하고, 동시에 미적분Ⅰ을 먼저 이수해 두세요. 미적분Ⅱ는 미적분Ⅰ을 들어야 신청할 수 있고, 개설 인원이 모자라면 폐강될 수 있어요.',
+  '전자기와 양자':'전자기와 양자는 2027학년도 여름 계절수업에 신선여고 강좌가 예정돼 있어요(온·오프 병행, 3학년 대상). 계절수업은 5월쯤 목록이 올라오니 그때 확인해 보세요.',
+  '경제 수학':'경제 수학은 2027학년도 배나무 공동교육과정에 강좌가 예정돼 있어요(다운고·울산동천고 등). 3월 둘째 주 수강신청 때 개설 여부를 확인해 보세요.',
+  '인공지능 수학':'인공지능 수학은 2027학년도 배나무 공동교육과정에 강좌가 예정돼 있어요(성광여고·신선여고·울산고 등). 3월 둘째 주 수강신청 때 개설 여부를 확인해 보세요.',
+  '실용 통계':'실용 통계는 수학 융합선택이라 5등급이 산출되는 과목이에요. 최근 울산 개설 목록에는 없었으니 학교 개설 여부를 먼저 확인하고, 없으면 교육과정 담당 선생님께 수요를 알려 주세요.'
+};
+const SCI_RO = ['역학과 에너지','물질과 에너지','화학 반응의 세계','세포와 물질대사','생물의 유전'];
+const ULSAN_SCI = '이 과목들은 최근 울산 공동교육과정 목록에 없었어요. 배나무에서는 고급 생명과학·고급 화학·고급 물리학·과학과제 연구 같은 과목이 열려요. 같은 계열로 인정되는지는 대학마다 다르니, 지원할 대학 입학처의 권장과목 표를 먼저 확인하고 학교에 개설 수요를 알려 주세요.';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+{ const nv = document.querySelector('nav.tabs'); nv.scrollLeft = nv.scrollWidth; }
+let G = null, T = null, picks = {};
+$('grades').innerHTML = GRADES.map((d, i) => `<button class="chip" id="g-${d.id}" data-i="${i}" aria-pressed="false"><strong>${d.label}</strong><small>${d.sub}</small></button>`).join('');
+$('tracks').innerHTML = TRACKS.map((d, i) => `<button class="chip" id="t-${d.id}" data-i="${i}" aria-pressed="false"><strong>${d.label}</strong><small>${d.sub}</small></button>`).join('');
+function press(wrap, b){ wrap.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); }
+$('grades').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  G = GRADES[+b.dataset.i]; press($('grades'), b);
+  $('gnote').textContent = `${G.exam}학년도 입시를 치르는 학년이에요. 지금 공개된 권장과목은 2028학년도 기준이라 참고용으로 봐 주세요.`;
+  $('s2').hidden = false;
+  if (T) renderAll(); else $('s2').scrollIntoView({behavior:'smooth', block:'start'});
+});
+$('tracks').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  T = TRACKS[+b.dataset.i]; press($('tracks'), b); picks = {};
+  renderAll(); $('road').scrollIntoView({behavior:'smooth', block:'start'});
+});
+const chip = (s, k) => `<button class="sj ${k}" data-s="${esc(s)}">${esc(s)}${s === '실용 통계' ? '<span class="tg">융합</span>' : ''}</button>`;
+function renderAll(){ renderRoad(); renderWorry(); renderFinal(); }
+function renderRoad(){
+  const y1 = ['공통수학1','공통수학2','통합과학1','통합과학2'].map(s => chip(s,'c')).join('');
+  const y2 = T.y2.n.map(s => chip(s,'n')).join('') + T.y2.g.map(s => chip(s,'g')).join('') + (T.y2.o || []).map(s => chip(s,'o')).join('');
+  const y3 = T.y3.g.map(s => chip(s,'g')).join('') + T.y3.o.map(s => chip(s,'o')).join('');
+  $('road').innerHTML = `<p class="hint">${G.label} · ${G.exam}학년도 입시</p>
+    <h2>${esc(T.label)} 진로의 수학·과학 길</h2>
+    <div class="legend"><span><i style="background:var(--gray)"></i>모두 배움</span><span><i style="background:var(--navy)"></i>수능 출제</span><span><i style="background:var(--gold)"></i>진로 권장</span><span><i style="box-shadow:inset 0 0 0 2px var(--line)"></i>관심 있으면</span></div>
+    <p class="note" style="margin:0">과목을 누르면 한 줄 설명이 나와요.</p>
+    <div class="road">
+      <div class="yr" data-y="고1"><h3>고1 <small>공통 과목</small></h3><div class="subs">${y1}</div></div>
+      <div class="yr" data-y="고2"><h3>고2 <small>일반선택 중심 (학교마다 다름)</small></h3><div class="subs">${y2}</div></div>
+      <div class="yr" data-y="고3"><h3>고3 <small>진로·융합 선택 (학교마다 다름)</small></h3><div class="subs">${y3 || '<span class="note">특별히 지정된 과목이 적어요. 관심 분야로 고르면 돼요.</span>'}</div></div>
+    </div>
+    <div class="info" id="info" hidden></div>
+    <div class="evid"><b>근거</b> · ${esc(T.evid)}<br>권장과목은 지원 자격이 아니라 평가에서 참고하는 과목이에요. 안 들었다고 지원을 못 하는 건 아니에요. 개설되지 않아 못 들은 경우는 공동교육과정으로 이수하려 한 노력까지 함께 보는 대학도 있고(연세대), 반영 방식은 대학마다 달라요.</div>`;
+  $('road').hidden = false;
+}
+$('road').addEventListener('click', e => {
+  const b = e.target.closest('.sj'); if (!b) return;
+  const s = b.dataset.s, box = $('info');
+  if (!box.hidden && box.dataset.s === s) { box.hidden = true; return; }
+  box.dataset.s = s; box.innerHTML = `<b>${esc(s)}</b> · ${esc(SUBJ[s] || '')}`; box.hidden = false;
+});
+function noneDetail(s){
+  const per = ULSAN_SUBJ[s] || (SCI_RO.includes(s) ? ULSAN_SCI : (/^(물리학|화학|생명과학|지구과학)$/.test(s) ? '이 과목은 학교 일반선택 과학이에요. 학교에서 열리지 않으면 공동교육과정 개설 여부를 담당 선생님께 물어보세요.' : ''));
+  return `<details class="det"><summary>어디서, 언제, 성적은 어떻게? 자세히 보기</summary><div class="dbody">
+    ${per ? `<p><b>${esc(s)}</b> — ${esc(per)}</p>` : ''}
+    <h5>어디서 들어요?</h5>
+    <p>배나무 공동교육과정은 거점학교에서 대면으로, 또는 온라인으로 열려요. 울산온라인학교는 집이나 학교 교실에서 실시간 화상 수업으로 들어요. 둘 다 소속 학교 학점으로 인정돼요.</p>
+    <h5>언제 신청해요?</h5>
+    <p>1학기 수강신청은 3월 둘째 주쯤, 2학기 강좌 목록은 6월 초에 올라와요. 여름·겨울 계절수업은 따로 모집해요. 선착순이 아니라 기간 안에 신청하면 배정돼요.</p>
+    <h5>얼마나 들을 수 있어요?</h5>
+    <p>공동교육과정과 온라인학교를 합쳐 학기당 2과목까지예요. 방과 후·주말 강좌는 학기당 6학점 안에서 더 들을 수 있어요.</p>
+    <h5>성적은 어떻게 나와요?</h5>
+    <p>공동교육과정과 울산온라인학교 과목은 <b>석차등급 없이 성취도(A~E)만</b> 기록돼요. 5등급 경쟁이 없으니 내신 부담은 없지만, 대학이 이 과목을 어떻게 반영하는지는 대학마다 달라요.</p>
+    <h5>신청 전에 확인할 것</h5>
+    <ul>
+      <li>같은 과목을 두 번 들을 수 없어요(재수강·중복 이수 불가).</li>
+      <li><b>우리 학교 3개년 편제표에 들어 있는 과목은 공동교육과정으로 이수할 수 없어요.</b> '올해 안 열림'과 '편제에 없음'은 달라요.</li>
+      <li>미적분Ⅱ처럼 Ⅰ·Ⅱ로 이어지는 과목은 아래 과목(미적분Ⅰ)을 먼저 들어야 신청할 수 있어요.</li>
+      <li>신청 인원이 적으면 폐강될 수 있어요.</li>
+    </ul>
+    <div class="src"><a href="${BANAMU}" target="_blank" rel="noopener">배나무 공동교육과정</a><a href="${ONLINE}" target="_blank" rel="noopener">울산온라인학교</a></div>
+  </div></details>`;
+}
+function renderWorry(){
+  let subs = [...T.y3.g];
+  if (!subs.length) subs = T.y3.o.slice(0, 2);
+  if (!subs.length) { $('worry').hidden = true; return; }
+  $('worry').innerHTML = `<h2>내신 걱정 체크</h2>
+    <p class="hint">${T.y3.g.length ? '금색' : '관심'} 과목마다 우리 학교 상황을 골라 보세요. 모르면 '모름'이면 돼요.</p>
+    ${subs.map((s, i) => `<div class="qrow"><b>${esc(s)}</b>
+      <div class="seg" data-s="${esc(s)}" data-i="${i}">${OPTS.map(([k, t]) => `<button data-k="${k}" aria-pressed="${picks[s] === k}">${t}</button>`).join('')}</div>
+      <div class="ans" id="w-${i}" ${picks[s] ? '' : 'hidden'}>${picks[s] ? (picks[s] === 'none' ? MSG.none + noneDetail(s) : esc(MSG[picks[s]])) : ''}</div></div>`).join('')}
+    <p class="note">1등급 인원은 5등급제 비율(상위 10%) 기준이에요. 수강자가 5명 이하면 학교가 석차등급 대신 '·'로 적을 수 있어요. 사회·과학 융합선택은 등급 없이 성취도(A~E)만, 수학 융합선택(실용 통계)은 5등급이 산출돼요.</p>`;
+  $('worry').hidden = false;
+}
+$('worry').addEventListener('click', e => {
+  const b = e.target.closest('.seg button'); if (!b) return;
+  const seg = b.parentElement, s = seg.dataset.s;
+  picks[s] = b.dataset.k;
+  seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const a = seg.nextElementSibling;
+  a.innerHTML = b.dataset.k === 'none' ? MSG.none + noneDetail(s) : esc(MSG[b.dataset.k]);
+  a.hidden = false;
+  renderFinal();
+});
+function renderFinal(){
+  const y2 = [...T.y2.n, ...T.y2.g, ...(T.y2.o || [])].join(' · ');
+  const y3 = T.y3.g.length ? T.y3.g.join(' · ') : (T.y3.o.length ? '관심 분야로 선택 (예: ' + T.y3.o.join(', ') + ')' : '관심 분야로 선택');
+  const ws = Object.entries(picks).slice(0, 5).map(([s, k]) => `<li>${esc(s)}: ${SHORT[k]}</li>`).join('');
+  const hasNone = Object.values(picks).includes('none');
+  $('final').innerHTML = `<h2>캡처해서 저장하세요</h2><p class="hint">아래 카드를 화면 캡처하면 한 장으로 남아요.</p>
+    <div class="card" id="card">
+      <div class="k">고교학점제 과목 내비 · ${G.label} (${G.exam}학년도 입시)</div>
+      <h4>${esc(T.label)} 진로 수학·과학 길</h4>
+      <div class="row"><em>고1</em><span>공통수학1·2 · 통합과학1·2</span></div>
+      <div class="row"><em>고2</em><span>${esc(y2)}</span></div>
+      <div class="row"><em>고3</em><span>${esc(y3)}</span></div>
+      ${ws ? `<div class="k" style="margin-top:2px">우리 학교 체크</div><ul>${ws}</ul>` : ''}
+      ${hasNone ? `<div class="row"><em>공동</em><span>공동교육과정·온라인학교 이수 → 석차등급 없음(성취도 A~E)</span></div>` : ''}
+      <div class="foot"><span>2028학년도 발표 기준 참고 · 학교·대학마다 다름</span><b>수학을집어삼키다학원</b></div>
+    </div>
+    <p class="lead">미적분Ⅱ·기하는 수능엔 없지만, 내신과 학생부엔 그대로 남아요. 고2에 과목을 고를 때 흔들리지 않으려면, 지금 수학 기초가 어디까지인지부터 확인해 보세요.</p>
+    <a class="cta" href="${PLACE}" target="_blank" rel="noopener">1:1 무료 진단 상담 신청<small>수학을집어삼키다학원 · 울산 북구 명촌동 · 052-294-2121</small></a>
+    <p class="cta-sub"><a href="tel:0522942121">전화 052-294-2121</a> · <a href="${BOOK}" target="_blank" rel="noopener">플레이스에서 상담·예약</a></p>`;
+  $('final').hidden = false;
+}
+}
+</script></body></html>
