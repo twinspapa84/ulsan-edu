@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기말 몇 점이면 A? 목표 점수 계산기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 시험 기간 옆에서 같이 계산해 주는 차분한 선생님
+   IDEA: 이미 받은 점수 + 남은 시험 = 성취도 경계, 역산
+   PICTURE: 0~100 막대 위에 '이미 확보'와 'A·B·C까지 남은 칸'
+   COLOUR and TYPE: 학원 네이비 #16264e + 골드 #ffc440 + 코랄 #ec644c, Noto Sans KR
+   LAYOUT: 한 칸 세로 흐름(학년·진로 → 로드맵 → 걱정 체크 → 카드), 엄지 터치 */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0d1730);--card:light-dark(#fff,#16264e);--ink:light-dark(#18213a,#eef2fb);--sub:light-dark(#5d6680,#a9b4cf);--line:light-dark(#dfe3ec,#2b3c66);--navy:#16264e;--gold:#ffc440;--coral:#ec644c;--teal:#24a8b8;--gray:light-dark(#e9ecf3,#24355d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;background:#0f1b3a;padding:8px max(4vw,12px);scrollbar-width:none}
+nav.tabs a{flex:none;color:#c9d3ea;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+nav.tabs a[aria-current]{background:var(--gold);color:#16264e;font-weight:700}
+header{background:var(--navy);color:#fff;padding:24px max(5vw,18px) 28px}
+header h1{margin:0;font-size:clamp(28px,6vw,42px);line-height:1.15;font-weight:900;text-wrap:balance}
+header h1 span{color:var(--gold)}
+header p{margin:10px 0 0;color:#c9d3ea;font-size:16px;max-width:36em}
+main{max-width:760px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+.step{margin-bottom:26px}
+.step h2{font-size:20px;margin:0 0 4px;display:flex;gap:10px;align-items:center}
+.step h2 b{background:var(--teal);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:15px;flex:none}
+.hint{color:var(--sub);font-size:14px;margin:0 0 12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{min-height:64px;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px 8px;text-align:center}
+.chip strong{display:block;font-size:19px;line-height:1.3}.chip small{color:var(--sub);font-size:12.5px}
+.chip[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
+.chip[aria-pressed=true] small{color:var(--gold)}
+:root .chip[aria-pressed=true]{outline:0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{font-size:13px;color:var(--sub);margin-top:8px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px clamp(16px,4vw,26px);margin-bottom:22px}
+.box[hidden],section[hidden]{display:none}
+.box h2{font-size:clamp(21px,4.5vw,26px);line-height:1.3;margin:0 0 4px;font-weight:900;text-wrap:balance}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--sub);margin:8px 0 4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.road{position:relative;padding-left:40px;margin-top:14px}
+.road::before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:4px;background:var(--line);border-radius:2px}
+.yr{position:relative;margin-bottom:16px}
+.yr::before{content:attr(data-y);position:absolute;left:-40px;top:0;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:13px}
+.yr h3{margin:0 0 6px;font-size:16px;line-height:34px}
+.yr h3 small{color:var(--sub);font-weight:400;font-size:13px}
+.subs{display:flex;flex-wrap:wrap;gap:8px}
+.sj{border:0;border-radius:999px;padding:7px 14px;font-size:15px;font-weight:700;min-height:40px}
+.sj.c{background:var(--gray);color:var(--ink)}
+.sj.n{background:var(--navy);color:#fff}
+:root .sj.n{box-shadow:inset 0 0 0 2px color-mix(in srgb,#fff 18%,transparent)}
+.sj.g{background:var(--gold);color:#16264e}
+.sj.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);font-weight:400}
+.info{margin-top:10px;background:var(--bg);border-radius:14px;padding:10px 14px;font-size:14.5px}
+.info[hidden]{display:none}
+.evid{background:color-mix(in srgb,var(--gold) 18%,var(--card));border-radius:14px;padding:12px 14px;font-size:14px;margin-top:12px}
+.qrow{border-top:1px solid var(--line);padding:14px 0}
+.qrow:first-of-type{border-top:0}
+.qrow > b{font-size:17px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.seg button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 11px;font-size:14px;min-height:40px}
+.seg button[aria-pressed=true]{border-color:var(--coral);background:var(--coral);color:#fff;font-weight:700}
+.ans{margin-top:8px;font-size:14.5px;border-left:4px solid var(--coral);padding:4px 0 4px 12px}
+.ans[hidden]{display:none}
+.card{border-radius:20px;background:var(--navy);color:#fff;padding:22px 20px;aspect-ratio:4/5;display:flex;flex-direction:column;gap:10px;max-width:440px;margin:0 auto}
+.card .k{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.02em}
+.card h4{margin:0;font-size:24px;line-height:1.25;font-weight:900}
+.card .row{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.card .row em{flex:none;font-style:normal;background:var(--gold);color:#16264e;border-radius:8px;padding:1px 8px;font-weight:900;font-size:13px;margin-top:2px}
+.card ul{margin:0;padding-left:18px;font-size:13.5px;color:#dbe3f5}
+.card .foot{margin-top:auto;font-size:12px;color:#a9b4cf;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card .foot b{color:#fff;font-size:14px}
+.cta{display:block;text-align:center;margin-top:18px;background:var(--navy);color:#fff;text-decoration:none;border-radius:16px;padding:16px;font-weight:900;font-size:18px}
+:root .cta{border:2px solid color-mix(in srgb,var(--gold) 60%,transparent)}
+.cta small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.lead{font-size:17px;margin:6px 0 0}
+footer{max-width:760px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--sub);font-size:13px}
+@media(prefers-reduced-motion:no-preference){.box:not([hidden]){animation:up .35s ease-out}@keyframes up{from{opacity:0;transform:translateY(10px)}}}
+
+body{word-break:keep-all}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fields label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--sub)}
+.fields input,.row2 input{font:inherit;font-size:20px;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 10px;width:100%;min-height:48px}
+.fields input:focus,.row2 input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row2 label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--sub)}
+.warn{color:var(--coral);font-size:14px;font-weight:700;margin-top:6px}
+.sw{display:flex;align-items:center;gap:8px;font-size:15px;margin:10px 0 0}
+.sw input{width:22px;height:22px}
+.gauge{position:relative;height:34px;border-radius:10px;background:var(--gray);margin:18px 0 30px;overflow:visible}
+.gauge .have{position:absolute;left:0;top:0;bottom:0;border-radius:10px 0 0 10px;background:var(--teal)}
+.gauge .can{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--gold) 70%,transparent) 0 6px,transparent 6px 12px)}
+.gauge .ln{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink)}
+.gauge .ln span{position:absolute;top:44px;left:50%;transform:translateX(-50%);font-size:12.5px;font-weight:700;white-space:nowrap}
+.res{display:grid;gap:10px}
+.r{display:flex;justify-content:space-between;align-items:center;gap:10px;border-radius:14px;padding:12px 14px;background:var(--bg)}
+.r .g{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:20px;background:var(--navy);color:var(--gold)}
+.r .t{flex:1;font-size:15px}.r .t small{display:block;color:var(--sub);font-size:13px}
+.r .v{font-size:22px;font-weight:900;white-space:nowrap}
+.r.ok .v{color:var(--teal)}.r.no .v{color:var(--sub);font-size:15px}
+.r.main{outline:2px solid var(--gold)}
+table.subj{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
+table.subj th,table.subj td{border-bottom:1px solid var(--line);padding:8px 4px;text-align:center}
+table.subj th:first-child,table.subj td:first-child{text-align:left}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btns button{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;font-weight:700;min-height:46px}
+.btns button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sub-in{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;width:100%;background:var(--card);color:var(--ink)}
+</style></head><body>
+
+</head><body>
+<nav class="tabs" aria-label="울산 교육 도구">
+  <a href="../">내신 계산기</a><a href="../grade5/">5↔9등급 변환</a><a href="../gap/">수학 구멍 진단기</a><a href="../credit/">학점제 내비</a><a href="./" aria-current="page">기말 목표 점수</a><a href="../birth/">출생연도 조회</a>
+</nav>
+<header><h1>기말 <span>몇 점이면 A?</span></h1>
+<p>중간고사·수행평가 점수와 반영 비율을 넣으면, 기말고사에서 몇 점을 받아야 A·B·C가 되는지 바로 계산해 드려요. (중학교 기준)</p></header>
+<main>
+<section class="box">
+  <h2>1. 반영 비율 (%)</h2>
+  <p class="hint">학교 평가계획(가정통신문)에 과목별로 나와 있어요. 모르면 예시값으로 먼저 해 보세요.</p>
+  <div class="fields">
+    <label>중간고사<input id="pm" type="number" inputmode="decimal" min="0" max="100" value="30"></label>
+    <label>기말고사<input id="pf" type="number" inputmode="decimal" min="0" max="100" value="30"></label>
+    <label>수행평가<input id="pp" type="number" inputmode="decimal" min="0" max="100" value="40"></label>
+  </div>
+  <label class="sw"><input type="checkbox" id="nomid"> 이 과목은 중간고사가 없어요</label>
+  <p class="warn" id="wsum" hidden></p>
+</section>
+
+<section class="box">
+  <h2>2. 이미 받은 점수</h2>
+  <div class="row2">
+    <label id="lm">중간고사 점수 (100점 만점)<input id="sm" type="number" inputmode="decimal" min="0" max="100" value="85"></label>
+    <label>과목 이름 (선택)<input id="nm" class="sub-in" type="text" maxlength="10" value="수학" style="font-size:20px;font-weight:700"></label>
+  </div>
+  <div class="row2" style="margin-top:10px">
+    <label>수행평가 받은 점수<input id="sp" type="number" inputmode="decimal" min="0" value="36"></label>
+    <label>수행평가 만점<input id="spx" type="number" inputmode="decimal" min="1" value="40"></label>
+  </div>
+  <p class="note">수행평가가 아직 남았다면, 예상 점수를 넣어 보세요. 성적표에 '40점 만점 중 36점'처럼 나와 있으면 그대로 넣으면 돼요.</p>
+  <p class="warn" id="wsc" hidden></p>
+</section>
+
+<section class="box" aria-live="polite">
+  <h2 id="rtitle">기말고사 목표 점수</h2>
+  <p class="hint" id="rnow"></p>
+  <div class="gauge" id="gauge" aria-hidden="true"></div>
+  <div class="res" id="res"></div>
+  <label class="sw"><input type="checkbox" id="rnd" checked> 합계를 소수 첫째 자리에서 반올림해요 (89.5점 → 90점 → A)</label>
+  <p class="note">학기 성적 = 중간 × 비율 + 기말 × 비율 + 수행 환산점수. 많은 학교가 합계를 반올림해 성취도를 정하지만 학교 규정마다 다를 수 있어요. 학교 규정을 모르면 체크를 끄고 넉넉하게 계산해 보세요.</p>
+  <div class="btns"><button class="pri" id="add">이 과목 표에 추가</button><button id="clr">표 비우기</button></div>
+</section>
+
+<section class="box" id="tbox" hidden>
+  <h2>과목별 한눈에 보기</h2>
+  <p class="hint">화면을 캡처해서 아이와 같이 보세요. 새로고침하면 지워지고, 어디에도 저장되지 않아요.</p>
+  <table class="subj"><thead><tr><th>과목</th><th>지금까지</th><th>A까지</th><th>B까지</th></tr></thead><tbody id="tb"></tbody></table>
+</section>
+
+<section class="box">
+  <h2>숫자보다 먼저 볼 것</h2>
+  <p style="margin:0 0 8px">목표 점수가 너무 높게 나와도 괜찮아요. 이번 학기는 한 단계 아래를 목표로 잡고, 대신 <b>틀린 단원의 빈틈</b>을 메우는 게 다음 학기 점수를 올리는 가장 빠른 길이에요.</p>
+  <a class="cta" href="../gap/">수학 구멍 진단기로 빈틈 찾기<small>3번 클릭 · 무료 · 입력 정보 저장 안 함</small></a>
+</section>
+</main>
+<footer>중학교 일반 교과 성취도 기준: A 90점 이상 · B 80점 이상 · C 70점 이상 · D 60점 이상 · E 60점 미만. 체육·음악·미술은 A·B·C 3단계(80점·60점 기준)로 평가해요. 과목별 반영 비율은 학교알리미 '교과별 교수·학습 및 평가계획'에서도 확인할 수 있어요. 실제 반영 비율과 반올림 방식은 학교 학업성적관리규정을 따르니, 참고용으로 써 주세요.<br>수학을집어삼키다학원 · 울산 북구 명촌11길 15, 3층 (명촌초 후문 옆) · 052-294-2121</footer>
+<script>
+{
+const $ = id => document.getElementById(id);
+const num = id => { const v = parseFloat($(id).value); return isNaN(v) ? null : v; };
+const up1 = x => Math.ceil(x * 10 - 1e-9) / 10;
+const f1 = x => (Math.round(x * 10) / 10).toString();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G = [['A', 90], ['B', 80], ['C', 70]];
+let last = null; const rows = [];
+{ const nv = document.querySelector('nav.tabs'); nv.scrollLeft = nv.scrollWidth; }
+function calc(){
+  const noMid = $('nomid').checked;
+  $('lm').style.display = noMid ? 'none' : '';
+  $('pm').disabled = noMid;
+  const pm = num('pm') ?? 0, pf = num('pf') ?? 0, pp = num('pp') ?? 0;
+  const sm = noMid ? 0 : (num('sm') ?? 0), sp = num('sp') ?? 0, spx = num('spx');
+  const sum = pm + pf + pp;
+  const ws = $('wsum'), wc = $('wsc');
+  ws.hidden = Math.abs(sum - 100) < 1e-9; ws.textContent = `비율 합계가 ${f1(sum)}%예요. 100%가 되게 맞춰 주세요.`;
+  const bad = [];
+  if (!noMid && (sm < 0 || sm > 100)) bad.push('중간고사 점수는 0~100 사이로 넣어 주세요.');
+  if (!spx || spx <= 0) bad.push('수행평가 만점을 넣어 주세요.');
+  else if (sp < 0 || sp > spx) bad.push('수행평가 점수가 만점보다 클 수 없어요.');
+  if (pf <= 0) bad.push('기말고사 비율이 0이면 계산할 수 없어요.');
+  wc.hidden = !bad.length; wc.textContent = bad.join(' ');
+  if (bad.length || !ws.hidden) { $('res').innerHTML = ''; $('gauge').innerHTML = ''; $('rnow').textContent = '입력을 확인해 주세요.'; last = null; return; }
+  const have = sm * pm / 100 + sp / spx * pp;
+  const maxT = have + pf;
+  const name = $('nm').value.trim() || '이 과목';
+  $('rtitle').textContent = `${name} 기말고사 목표 점수`;
+  $('rnow').innerHTML = `지금까지 확보한 점수: <b>${f1(have)}점</b> / 100 · 기말 만점이면 최대 <b>${f1(maxT)}점</b>`;
+  const cut = $('rnd').checked ? 0.5 : 0;
+  const need = G.map(([g, t]) => { const x = (t - cut - have) / (pf / 100); return [g, t, x]; });
+  $('res').innerHTML = need.map(([g, t, x], i) => {
+    let cls = '', v, sub;
+    if (x <= 0) { cls = 'ok'; v = '이미 확보'; sub = `기말 점수와 상관없이 ${t}점 기준을 넘었어요`; }
+    else if (x > 100 + 1e-9) { cls = 'no'; v = '이번엔 어려워요'; sub = `기말 만점이어도 ${f1(maxT)}점`; }
+    else if (x > 99.95) { v = '100점 (만점)'; sub = `학기 성적 ${t}점 이상`; }
+    else { v = `${f1(up1(x))}점 이상`; sub = cut ? `학기 합계 ${t - cut}점 이상 (반올림 ${t}점)` : `학기 성적 ${t}점 이상`; }
+    return `<div class="r ${cls}${i === 0 ? ' main' : ''}"><span class="g">${g}</span><span class="t">${g} (${t}점 이상)<small>${sub}</small></span><span class="v">${v}</span></div>`;
+  }).join('');
+  const p = x => Math.max(0, Math.min(100, x));
+  $('gauge').innerHTML = `<div class="have" style="width:${p(have)}%"></div><div class="can" style="left:${p(have)}%;width:${p(maxT) - p(have)}%"></div>`
+    + G.map(([g, t]) => `<div class="ln" style="left:calc(${t}% - 1px)"><span>${g}</span></div>`).join('');
+  const cell = x => x <= 0 ? '확보' : x > 100 + 1e-9 ? '어려움' : x > 99.95 ? '100점' : f1(up1(x)) + '점';
+  last = {name, have, a: cell(need[0][2]), b: cell(need[1][2])};
+}
+['pm','pf','pp','sm','sp','spx','nm'].forEach(id => $(id).addEventListener('input', calc));
+$('rnd').addEventListener('change', calc);
+$('nomid').addEventListener('change', () => {
+  const pm = num('pm') ?? 0, pf = num('pf') ?? 0;
+  if ($('nomid').checked) { $('pf').value = pf + pm; $('pm').value = 0; }
+  else { const back = Math.min(30, pf); $('pm').value = back; $('pf').value = pf - back; }
+  calc();
+});
+$('add').addEventListener('click', () => {
+  if (!last) return;
+  rows.push(last); $('tbox').hidden = false;
+  $('tb').innerHTML = rows.map(r => `<tr><td>${esc(r.name)}</td><td>${f1(r.have)}</td><td>${r.a}</td><td>${r.b}</td></tr>`).join('');
+  $('nm').value = ''; $('nm').focus();
+});
+$('clr').addEventListener('click', () => { rows.length = 0; $('tb').innerHTML = ''; $('tbox').hidden = true; });
+calc();
+}
+</script></body></html>

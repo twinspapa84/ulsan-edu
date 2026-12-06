@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 아이 몇 년생? 입시·교육과정 한 장 조회</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 헷갈리는 제도를 한 장으로 정리해 주는 담임 선생님
+   IDEA: 생년 하나로 '우리 애 제도'를 찾는 입구 페이지
+   PICTURE: 세 줄 요약 + 초·중·고 교육과정 띠 + 확정/변경 가능 색 구분
+   COLOUR and TYPE: 학원 네이비 #16264e + 골드 #ffc440 + 코랄 #ec644c, Noto Sans KR
+   LAYOUT: 한 칸 세로 흐름(학년·진로 → 로드맵 → 걱정 체크 → 카드), 엄지 터치 */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0d1730);--card:light-dark(#fff,#16264e);--ink:light-dark(#18213a,#eef2fb);--sub:light-dark(#5d6680,#a9b4cf);--line:light-dark(#dfe3ec,#2b3c66);--navy:#16264e;--gold:#ffc440;--coral:#ec644c;--teal:#24a8b8;--gray:light-dark(#e9ecf3,#24355d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;background:#0f1b3a;padding:8px max(4vw,12px);scrollbar-width:none}
+nav.tabs a{flex:none;color:#c9d3ea;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+nav.tabs a[aria-current]{background:var(--gold);color:#16264e;font-weight:700}
+header{background:var(--navy);color:#fff;padding:24px max(5vw,18px) 28px}
+header h1{margin:0;font-size:clamp(28px,6vw,42px);line-height:1.15;font-weight:900;text-wrap:balance}
+header h1 span{color:var(--gold)}
+header p{margin:10px 0 0;color:#c9d3ea;font-size:16px;max-width:36em}
+main{max-width:760px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+.step{margin-bottom:26px}
+.step h2{font-size:20px;margin:0 0 4px;display:flex;gap:10px;align-items:center}
+.step h2 b{background:var(--teal);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:15px;flex:none}
+.hint{color:var(--sub);font-size:14px;margin:0 0 12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{min-height:64px;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px 8px;text-align:center}
+.chip strong{display:block;font-size:19px;line-height:1.3}.chip small{color:var(--sub);font-size:12.5px}
+.chip[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
+.chip[aria-pressed=true] small{color:var(--gold)}
+:root .chip[aria-pressed=true]{outline:0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{font-size:13px;color:var(--sub);margin-top:8px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px clamp(16px,4vw,26px);margin-bottom:22px}
+.box[hidden],section[hidden]{display:none}
+.box h2{font-size:clamp(21px,4.5vw,26px);line-height:1.3;margin:0 0 4px;font-weight:900;text-wrap:balance}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--sub);margin:8px 0 4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.road{position:relative;padding-left:40px;margin-top:14px}
+.road::before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:4px;background:var(--line);border-radius:2px}
+.yr{position:relative;margin-bottom:16px}
+.yr::before{content:attr(data-y);position:absolute;left:-40px;top:0;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:13px}
+.yr h3{margin:0 0 6px;font-size:16px;line-height:34px}
+.yr h3 small{color:var(--sub);font-weight:400;font-size:13px}
+.subs{display:flex;flex-wrap:wrap;gap:8px}
+.sj{border:0;border-radius:999px;padding:7px 14px;font-size:15px;font-weight:700;min-height:40px}
+.sj.c{background:var(--gray);color:var(--ink)}
+.sj.n{background:var(--navy);color:#fff}
+:root .sj.n{box-shadow:inset 0 0 0 2px color-mix(in srgb,#fff 18%,transparent)}
+.sj.g{background:var(--gold);color:#16264e}
+.sj.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);font-weight:400}
+.info{margin-top:10px;background:var(--bg);border-radius:14px;padding:10px 14px;font-size:14.5px}
+.info[hidden]{display:none}
+.evid{background:color-mix(in srgb,var(--gold) 18%,var(--card));border-radius:14px;padding:12px 14px;font-size:14px;margin-top:12px}
+.qrow{border-top:1px solid var(--line);padding:14px 0}
+.qrow:first-of-type{border-top:0}
+.qrow > b{font-size:17px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.seg button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 11px;font-size:14px;min-height:40px}
+.seg button[aria-pressed=true]{border-color:var(--coral);background:var(--coral);color:#fff;font-weight:700}
+.ans{margin-top:8px;font-size:14.5px;border-left:4px solid var(--coral);padding:4px 0 4px 12px}
+.ans[hidden]{display:none}
+.card{border-radius:20px;background:var(--navy);color:#fff;padding:22px 20px;aspect-ratio:4/5;display:flex;flex-direction:column;gap:10px;max-width:440px;margin:0 auto}
+.card .k{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.02em}
+.card h4{margin:0;font-size:24px;line-height:1.25;font-weight:900}
+.card .row{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.card .row em{flex:none;font-style:normal;background:var(--gold);color:#16264e;border-radius:8px;padding:1px 8px;font-weight:900;font-size:13px;margin-top:2px}
+.card ul{margin:0;padding-left:18px;font-size:13.5px;color:#dbe3f5}
+.card .foot{margin-top:auto;font-size:12px;color:#a9b4cf;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card .foot b{color:#fff;font-size:14px}
+.cta{display:block;text-align:center;margin-top:18px;background:var(--navy);color:#fff;text-decoration:none;border-radius:16px;padding:16px;font-weight:900;font-size:18px}
+:root .cta{border:2px solid color-mix(in srgb,var(--gold) 60%,transparent)}
+.cta small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.lead{font-size:17px;margin:6px 0 0}
+footer{max-width:760px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--sub);font-size:13px}
+@media(prefers-reduced-motion:no-preference){.box:not([hidden]){animation:up .35s ease-out}@keyframes up{from{opacity:0;transform:translateY(10px)}}}
+
+body{word-break:keep-all}
+.yrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:520px){.yrs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.yrs .chip{min-height:60px;padding:8px 4px}.yrs .chip strong{font-size:16px}
+.sum{display:grid;gap:8px;margin:12px 0}
+.sum div{display:flex;justify-content:space-between;gap:10px;align-items:baseline;background:var(--bg);border-radius:14px;padding:12px 14px}
+.sum span{color:var(--sub);font-size:14px}.sum b{font-size:19px;text-align:right}
+.band{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin:14px 0 4px}
+.band i{height:26px;border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#fff}
+.band i.o{background:#8a93a8}.band i.n{background:var(--teal)}.band i.me{outline:3px solid var(--gold);outline-offset:1px}
+.bandlab{display:grid;grid-template-columns:6fr 3fr 3fr;font-size:12.5px;color:var(--sub);text-align:center}
+.items{display:grid;gap:10px;margin-top:12px}
+.it{border-radius:14px;padding:12px 14px;border:2px solid var(--line);background:var(--card)}
+.it.fix{border-left:8px solid var(--teal)}.it.may{border-left:8px solid var(--gold)}
+.it h3{margin:0 0 4px;font-size:16.5px}.it p{margin:0;font-size:15px}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin-top:8px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.go{display:grid;gap:8px;margin-top:8px}
+.go a{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;color:inherit;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);font-weight:700}
+.go a small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.go a::after{content:"→";font-size:20px;color:var(--teal)}
+</style></head><body>
+
+</head><body>
+<nav class="tabs" aria-label="울산 교육 도구">
+  <a href="../">내신 계산기</a><a href="../grade5/">5↔9등급 변환</a><a href="../gap/">수학 구멍 진단기</a><a href="../credit/">학점제 내비</a><a href="../target/">기말 목표 점수</a><a href="./" aria-current="page">출생연도 조회</a>
+</nav>
+<header><h1>우리 아이 <span>몇 년생?</span></h1>
+<p>태어난 해를 고르면 교육과정, 고등학교 내신, 수능과 대입 시기를 한 장으로 정리해 드려요.</p></header>
+<main>
+<section class="step"><h2><b>1</b>태어난 해 (지금 학년)</h2><p class="hint" id="hint"></p><div class="yrs" id="yrs"></div></section>
+<section class="box" id="res" hidden aria-live="polite"></section>
+<section class="box" id="nxt" hidden></section>
+</main>
+<footer>2026년 12월까지 발표된 내용 기준이에요. 청록색은 이미 확정된 제도, 금색은 지금 발표된 틀이 그대로 유지될 때의 예상이라 바뀔 수 있어요. 자료: 교육부 2028학년도 대학입시제도 개편 확정안(2023.12), 2022 개정 교육과정 학년별 적용 일정. 입력한 내용은 저장하지 않아요.<br>수학을집어삼키다학원 · 울산 북구 명촌11길 15, 3층 (명촌초 후문 옆) · 052-294-2121</footer>
+<script>
+{
+const $ = id => document.getElementById(id);
+const now = new Date(), Y0 = now.getFullYear(), M0 = now.getMonth();
+const SY = M0 >= 2 ? Y0 : Y0 - 1; // 3월 시작 학년도
+// 2022 개정 교육과정 학년별 적용 시작 연도 (학년 1~12)
+const START = {1:2024,2:2024,3:2025,4:2025,5:2026,6:2026,7:2025,8:2026,9:2027,10:2025,11:2026,12:2027};
+const GL = g => g <= 6 ? `초${g}` : g <= 9 ? `중${g - 6}` : `고${g - 9}`;
+const gradeOf = y => SY - y - 6;
+{ const nv = document.querySelector('nav.tabs'); nv.scrollLeft = nv.scrollWidth; }
+$('hint').textContent = `${SY}학년도(${Y0}년 ${M0 + 1}월) 기준 학년이에요. 조기·유예 입학했다면 지금 학년으로 골라 주세요. 1·2월생도 같은 해 친구들과 같은 학년이에요.`;
+const ys = [];
+for (let y = SY - 18; y <= SY - 7; y++) ys.push(y);
+$('yrs').innerHTML = ys.map(y => `<button class="chip" id="y-${y}" data-y="${y}" aria-pressed="false"><strong>${y}년생</strong><small>지금 ${GL(gradeOf(y))}</small></button>`).join('');
+function stage(y, a, b){
+  const rows = []; for (let g = a; g <= b; g++) rows.push([g, y + 6 + g >= START[g]]);
+  const n = rows.filter(r => r[1]).length;
+  if (n === rows.length) return ['2022 개정', rows];
+  if (n === 0) return ['2015 개정', rows];
+  const first = rows.find(r => r[1])[0];
+  return [`섞여 있어요 (${GL(first)}부터 2022 개정)`, rows];
+}
+function render(y){
+  const g = gradeOf(y), h1 = y + 16, exam = y + 18, adm = y + 19;
+  const five = adm >= 2028;
+  const [es, er] = stage(y, 1, 6), [ms, mr] = stage(y, 7, 9), [hs, hr] = stage(y, 10, 12);
+  const band = [...er, ...mr, ...hr].map(([k, n]) => `<i class="${n ? 'n' : 'o'}${k === g ? ' me' : ''}">${GL(k).replace('초', '').replace('중', '').replace('고', '')}</i>`).join('');
+  const it = (fix, t, p) => `<div class="it ${fix ? 'fix' : 'may'}"><h3>${t}</h3><p>${p}</p></div>`;
+  const items = [];
+  items.push(it(h1 <= SY + 3, `고등학교 교육과정: ${hs}`, hs === '2022 개정'
+    ? '고1 수학은 공통수학1·2로 시작하고, 고2부터 대수·미적분Ⅰ·확률과 통계 등 과목을 골라 들어요. 고교학점제가 적용돼요.'
+    : '이전(2015 개정) 교육과정으로 고등학교를 다녀요. 고1 수학은 수학(상)·(하)예요.'));
+  items.push(it(y + 13 <= SY + 3, `중학교 교육과정: ${ms}`, ms.startsWith('섞여')
+    ? '학년마다 교육과정이 달라서, 일부 단원은 학년이 옮겨졌어요. 구멍 진단기에서 옮겨진 단원을 함께 확인해 보세요.'
+    : ms === '2015 개정'
+      ? (hs === '2022 개정' ? '중학교는 이전 교육과정, 고등학교는 새 교육과정이에요. 고1 올라갈 때 옮겨진 단원(예: 이차함수 최대·최소)을 따로 챙겨야 해요.' : '중학교·고등학교 모두 이전 교육과정이에요.')
+      : '중학교 전 학년을 새 교육과정으로 배워요.'));
+  items.push(it(!five || h1 <= SY + 1, `고등학교 내신: ${five ? '5등급제' : '9등급제'}`, five
+    ? '상대평가 1~5등급(1등급 상위 10%, 2등급 34%까지)과 성취도 A~E를 함께 기록해요.'
+    : '상대평가 1~9등급(1등급 상위 4%)으로 기록해요.'));
+  items.push(it(adm <= 2028, `수능: ${exam}년 11월 (${adm}학년도)`, adm >= 2028
+    ? `선택과목 없는 통합형 수능이에요. 수학은 대수·미적분Ⅰ·확률과 통계, 사회·과학은 통합사회·통합과학에서 나와요.${adm > 2028 ? ' 지금 발표된 2028학년도 체제가 유지될 때 기준이라 바뀔 수 있어요.' : ' 이 체제가 처음 적용되는 학년이에요.'}`
+    : '현행(선택과목이 있는) 수능 체제예요.'));
+  if (g <= 7) items.push(it(true, '자유학기', '중1 때 지필시험 없이 진로 탐색 중심으로 운영하는 학기가 있어요. 몇 학기에 하는지는 학교마다 달라요.'));
+  if (h1 === 2027) items.push(it(true, '고입 (2027학년도, 울산 후기 일반고)', '교과 80% + 비교과 20%(출석·봉사·행동발달·창체)로 반영해요. 자세한 점수는 내신 계산기에서 확인해 보세요.'));
+  else if (h1 > 2027) items.push(it(false, `고입 (${h1}학년도)`, '고입 내신 반영 방식은 해마다 울산교육청이 발표해요. 중3이 되는 해 3월쯤 확인해 주세요.'));
+  $('res').innerHTML = `<p class="hint">${y}년생 · 지금 ${GL(g)}</p><h2>우리 아이 입시 한 장 요약</h2>
+    <div class="sum"><div><span>고등학교 입학</span><b>${h1}년 3월</b></div><div><span>고등학교 내신</span><b>${five ? '5등급제' : '9등급제'}</b></div><div><span>대학 입시</span><b>${adm}학년도<small style="display:block;font-size:13px;font-weight:400;color:var(--sub)">수능 ${exam}년 11월</small></b></div></div>
+    <p class="hint" style="margin:14px 0 0"><b>학년별 교육과정</b> · 회색 이전(2015) / 청록 새(2022) / 노란 테두리 지금 학년</p>
+    <div class="band" role="img" aria-label="초1부터 고3까지 학년별 교육과정">${band}</div>
+    <div class="bandlab"><span>초등학교</span><span>중학교</span><span>고등학교</span></div>
+    <div class="items">${items.join('')}</div>
+    <div class="lg"><span><i style="background:var(--teal)"></i>확정</span><span><i style="background:var(--gold)"></i>바뀔 수 있음</span></div>`;
+  const T = {gap:['../gap/','수학 구멍 진단기','막히는 단원의 뿌리 찾기 + 겨울방학 4주 계획'], target:['../target/','기말 몇 점이면 A?','중간·수행 점수로 기말 목표 점수 계산'], credit:['../credit/','고교학점제 내비','진로별 고1~고3 수학·과학 과목 길'], calc:['../','울산 고입 내신 계산기','고입 내신 점수 미리 계산'], g5:['../grade5/','5↔9등급 변환기','5등급제와 9등급제 비교']};
+  const rec = g <= 4 ? [] : g <= 6 ? ['gap'] : g === 7 ? ['gap', 'target'] : g === 8 ? ['target', 'gap', 'credit'] : g === 9 ? ['calc', 'credit', 'gap'] : g <= 11 ? ['credit', 'g5'] : ['g5'];
+  $('nxt').innerHTML = rec.length
+    ? `<h2>지금 ${GL(g)}에게 맞는 도구</h2><div class="go">${rec.map(k => `<a href="${T[k][0]}"><span>${T[k][1]}<small>${T[k][2]}</small></span></a>`).join('')}</div>`
+    : `<h2>지금 ${GL(g)}이라면</h2><p style="margin:0">아직은 제도보다 수와 연산, 문장을 읽고 식으로 바꾸는 힘이 가장 중요해요. 이 페이지를 캡처해 두셨다가 초5가 되면 수학 구멍 진단기를 써 보세요.</p>`;
+  $('res').hidden = false; $('nxt').hidden = false;
+}
+$('yrs').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  $('yrs').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+  render(+b.dataset.y);
+  $('res').scrollIntoView({behavior:'smooth', block:'start'});
+});
+}
+</script></body></html>
