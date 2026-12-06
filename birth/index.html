@@ -121,7 +121,7 @@ const SY = M0 >= 2 ? Y0 : Y0 - 1; // 3월 시작 학년도
 const START = {1:2024,2:2024,3:2025,4:2025,5:2026,6:2026,7:2025,8:2026,9:2027,10:2025,11:2026,12:2027};
 const GL = g => g <= 6 ? `초${g}` : g <= 9 ? `중${g - 6}` : `고${g - 9}`;
 const gradeOf = y => SY - y - 6;
-{ const nv = document.querySelector('nav.tabs'); nv.scrollLeft = nv.scrollWidth; }
+{ const nv = document.querySelector('nav.tabs'); if (nv) { const c = nv.querySelector('[aria-current]'); if (c) { const r = c.getBoundingClientRect(), n = nv.getBoundingClientRect(); nv.scrollLeft += r.left - n.left - 12; } else nv.scrollLeft = nv.scrollWidth; } }
 $('hint').textContent = `${SY}학년도(${Y0}년 ${M0 + 1}월) 기준 학년이에요. 조기·유예 입학했다면 지금 학년으로 골라 주세요. 1·2월생도 같은 해 친구들과 같은 학년이에요.`;
 const ys = [];
 for (let y = SY - 18; y <= SY - 7; y++) ys.push(y);

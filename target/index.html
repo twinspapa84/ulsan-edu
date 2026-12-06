@@ -173,7 +173,7 @@ const f1 = x => (Math.round(x * 10) / 10).toString();
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const G = [['A', 90], ['B', 80], ['C', 70]];
 let last = null; const rows = [];
-{ const nv = document.querySelector('nav.tabs'); nv.scrollLeft = nv.scrollWidth; }
+{ const nv = document.querySelector('nav.tabs'); if (nv) { const c = nv.querySelector('[aria-current]'); if (c) { const r = c.getBoundingClientRect(), n = nv.getBoundingClientRect(); nv.scrollLeft += r.left - n.left - 12; } else nv.scrollLeft = nv.scrollWidth; } }
 function calc(){
   const noMid = $('nomid').checked;
   $('lm').style.display = noMid ? 'none' : '';

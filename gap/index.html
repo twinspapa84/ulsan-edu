@@ -88,7 +88,7 @@ const DATA = [{"id": "e6", "label": "초6", "sub": "예비 중1", "note": "2022 
 const BOOK = 'https://m.booking.naver.com/booking/6/bizes/657225/items/4308016';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
-{ const nv = document.querySelector('nav.tabs'); if (nv) nv.scrollLeft = nv.scrollWidth; }
+{ const nv = document.querySelector('nav.tabs'); if (nv) { const c = nv.querySelector('[aria-current]'); if (c) { const r = c.getBoundingClientRect(), n = nv.getBoundingClientRect(); nv.scrollLeft += r.left - n.left - 12; } else nv.scrollLeft = nv.scrollWidth; } }
 const josa = w => { const t = w.replace(/\s*\(.*\)$/, ''); const c = t.charCodeAt(t.length - 1) - 0xAC00; return (c >= 0 && c < 11172 && c % 28) ? '이' : '가'; };
 let g = null, u = null;
 $('grades').innerHTML = DATA.map((d, i) => `<button class="chip" id="g-${d.id}" data-i="${i}" aria-pressed="false"><strong>${esc(d.label)}</strong><small>${esc(d.sub)}</small></button>`).join('');

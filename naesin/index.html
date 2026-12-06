@@ -356,7 +356,7 @@
 <nav class="tabs" aria-label="울산 교육 도구">
   <a href="../">내신 계산기</a><a href="../grade5/">5↔9등급 변환</a><a href="../gap/">수학 구멍 진단기</a><a href="../credit/">학점제 내비</a><a href="../target/">기말 목표 점수</a><a href="../birth/">출생연도 조회</a>
 </nav>
-<script>{const nv=document.querySelector('nav.tabs');if(nv)nv.scrollLeft=nv.scrollWidth;}</script>
+<script>{const nv=document.querySelector('nav.tabs');if(nv){const c=nv.querySelector('[aria-current]');if(c){const r=c.getBoundingClientRect(),n=nv.getBoundingClientRect();nv.scrollLeft+=r.left-n.left-12;}else nv.scrollLeft=nv.scrollWidth;}}</script>
 
 <div class="topbar" id="topbar" hidden>
   <div class="wrap topbar-in">

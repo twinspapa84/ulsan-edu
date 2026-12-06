@@ -195,7 +195,7 @@ const SCI_RO = ['역학과 에너지','물질과 에너지','화학 반응의 �
 const ULSAN_SCI = '이 과목들은 최근 울산 공동교육과정 목록에 없었어요. 배나무에서는 고급 생명과학·고급 화학·고급 물리학·과학과제 연구 같은 과목이 열려요. 같은 계열로 인정되는지는 대학마다 다르니, 지원할 대학 입학처의 권장과목 표를 먼저 확인하고 학교에 개설 수요를 알려 주세요.';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
-{ const nv = document.querySelector('nav.tabs'); nv.scrollLeft = nv.scrollWidth; }
+{ const nv = document.querySelector('nav.tabs'); if (nv) { const c = nv.querySelector('[aria-current]'); if (c) { const r = c.getBoundingClientRect(), n = nv.getBoundingClientRect(); nv.scrollLeft += r.left - n.left - 12; } else nv.scrollLeft = nv.scrollWidth; } }
 let G = null, T = null, picks = {};
 $('grades').innerHTML = GRADES.map((d, i) => `<button class="chip" id="g-${d.id}" data-i="${i}" aria-pressed="false"><strong>${d.label}</strong><small>${d.sub}</small></button>`).join('');
 $('tracks').innerHTML = TRACKS.map((d, i) => `<button class="chip" id="t-${d.id}" data-i="${i}" aria-pressed="false"><strong>${d.label}</strong><small>${d.sub}</small></button>`).join('');
