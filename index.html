@@ -393,6 +393,80 @@
 <main id="main">
   <div class="wrap">
 
+    <!-- 0. 한눈에 보기 -->
+    <style>
+      .glance{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px 20px;margin:18px 0 26px}
+      .glance h2{font-size:21px;line-height:1.35;margin:0 0 4px;color:var(--navy-deep);letter-spacing:-.02em;word-break:keep-all}
+      .glance .gsub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+      .gstep{margin-top:18px}
+      .gstep h3{font-size:16px;margin:0 0 8px;color:var(--ink);display:flex;gap:8px;align-items:center;word-break:keep-all}
+      .gstep h3 i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px}
+      .g200{display:flex;height:46px;border-radius:10px;overflow:hidden;font-weight:700;font-size:14px}
+      .g200 span{display:flex;align-items:center;justify-content:center;color:#fff}
+      .g200 .c{flex:160;background:var(--navy)}.g200 .n{flex:40;background:var(--accent);font-size:12.5px}
+      .gchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+      .gchips span{font-size:12.5px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px}
+      .gsem{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;height:170px;margin-top:6px}
+      .gsem div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+      .gsem b{display:flex;align-items:flex-start;justify-content:center;padding-top:6px;border-radius:8px 8px 0 0;color:#fff;font-size:14px;background:#4f7f9e}
+      .gsem .hi b{background:var(--warn)}
+      .gsem small{display:block;font-size:12px;line-height:1.3;color:var(--ink-2);margin-top:5px;word-break:keep-all}
+      .gcall{margin-top:10px;background:#fbece6;color:var(--warn);border-radius:10px;padding:9px 12px;font-size:14px;font-weight:700}
+      .gnote{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+      .grank{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14.5px;flex-wrap:wrap}
+      .grank b{font-size:26px;color:var(--navy-deep)}
+      .grank input{width:100%;margin:8px 0 4px}
+      .gtrack{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+      .gtrack i{display:block;height:100%;background:var(--navy)}
+      .gkeys{margin:0;padding-left:18px;font-size:14.5px;line-height:1.6}
+      .gkeys li{margin-bottom:4px}
+      .ggo{display:block;margin-top:16px;text-align:center;background:var(--navy);color:#fff;text-decoration:none;border-radius:12px;padding:13px;font-weight:700}
+    </style>
+    <section class="glance" id="sec-glance" aria-labelledby="h-glance">
+      <h2 id="h-glance">먼저 한눈에: 200점은 이렇게 정해져요</h2>
+      <p class="gsub">입력하기 전에 30초만 보세요. 아래 계산기와 같은 산출식이에요.</p>
+
+      <div class="gstep">
+        <h3><i>1</i>200점 = 교과 160 + 비교과 40</h3>
+        <div class="g200" role="img" aria-label="교과 160점, 비교과 40점"><span class="c">교과 160점 (80%)</span><span class="n">비교과 40</span></div>
+        <div class="gchips"><span>출석 16</span><span>봉사 8</span><span>행동발달 8</span><span>창체 8</span></div>
+      </div>
+
+      <div class="gstep">
+        <h3><i>2</i>교과 160점은 5개 학기에서</h3>
+        <div class="gsem" role="img" aria-label="학기별 최대 점수: 1·2학년 3개 학기 각 27.2점, 3학년 2개 학기 각 39.2점">
+          <div><b style="height:69%">27.2</b><small>중1<br>(자유학기 뺀 1개)</small></div>
+          <div><b style="height:69%">27.2</b><small>중2<br>1학기</small></div>
+          <div><b style="height:69%">27.2</b><small>중2<br>2학기</small></div>
+          <div class="hi"><b style="height:100%">39.2</b><small>중3<br>1학기</small></div>
+          <div class="hi"><b style="height:100%">39.2</b><small>중3<br>2학기</small></div>
+        </div>
+        <p class="gcall">중3은 한 학기가 1·2학년 한 학기보다 1.44배 무거워요</p>
+        <p class="gnote">자유학기처럼 성적이 없는 학기는 빠지고, 1·2학년의 나머지 3개 학기로 채워요.</p>
+      </div>
+
+      <div class="gstep">
+        <h3><i>3</i>실제로는 전교 석차로 다시 환산해요</h3>
+        <div class="grank"><span>전교 석차 상위 <b id="g-pct">20</b>%면</span><span>교과 반영 <b id="g-pt">140.8</b>점</span></div>
+        <input type="range" id="g-range" min="1" max="100" value="20" aria-label="전교 석차 백분율">
+        <div class="gtrack" aria-hidden="true"><i id="g-fill" style="width:88%"></i></div>
+        <p class="gnote">산출식: 160 − 0.96 × 석차백분율. 1등은 160점, 최하위(100%)는 64점이에요.</p>
+      </div>
+
+      <div class="gstep">
+        <h3><i>4</i>그래서 기억할 3가지</h3>
+        <ul class="gkeys">
+          <li><b>중3 두 학기</b>가 교과의 절반(49%)이에요.</li>
+          <li>성취도가 같아도 <b>전교 석차</b>에 따라 점수가 달라져요.</li>
+          <li>비교과는 <b>결석 없이</b>, 봉사 학년별 4시간이면 출석·봉사 24점을 채워요. 행동발달·창체는 기본 5점씩이에요.</li>
+        </ul>
+      </div>
+
+      <a class="ggo" href="#sec-curriculum">우리 아이 점수 계산하러 가기 ↓</a>
+    </section>
+    <script>{const r=document.getElementById('g-range');if(r){const f=()=>{const p=+r.value,pt=Math.round((160-0.96*p)*100)/100;document.getElementById('g-pct').textContent=p;document.getElementById('g-pt').textContent=pt.toFixed(1);document.getElementById('g-fill').style.width=(pt/160*100).toFixed(1)+'%';};r.addEventListener('input',f);f();}}</script>
+
+
     <!-- 1. 교과 -->
     <section id="sec-curriculum" aria-labelledby="h-cur">
       <div class="sec-head">
