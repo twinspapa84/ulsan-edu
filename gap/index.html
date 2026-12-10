@@ -121,7 +121,7 @@ function render() {
     `<strong>${esc(r[0].n)}</strong> — 기본 문제로 손을 다시 풀기`,
     `<strong>${esc(u.name)}</strong> — 기본 문제 → 응용 문제 순서로`
   ];
-  const warn = g.id === 'm3' ? `<div class="warn">지금 중3은 이전 교육과정으로 중학교를 배웠고, 고1부터는 2022 개정 공통수학1을 배워요. 이차함수의 최대·최소처럼 새 교육과정에서 중3으로 옮겨진 내용은 따로 확인해 두세요.</div>` : '';
+  const warn = g.id === 'm3' ? `<div class="warn">지금 중3은 이전(2015 개정) 교육과정으로 중학교를 배웠고, 고1부터는 2022 개정 공통수학1을 배워요. 아래 단원은 중3 교과서 기준이에요.</div>` : '';
   $('result').innerHTML = `<p class="hint">${esc(g.label)} · ${esc(g.sub)}</p>
     <h2 class="res-title">${esc(u.name)}${josa(u.name)} 막힌다면, 아래 단원이 비어 있을 수 있어요</h2>
     ${ladder}
